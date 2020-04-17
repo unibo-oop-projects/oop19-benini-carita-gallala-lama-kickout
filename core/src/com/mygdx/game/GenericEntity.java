@@ -17,9 +17,9 @@ public class GenericEntity {
 	
 	public GenericEntity(Point point, int width, int height, BodyType type,World world) {
 		
-		//divide by 2 because libgdx multiple for 2
-		this.width = width/2;
-		this.height = height/2;
+		//divide by 2 because libgdx multiple for 2 
+		this.width = width;
+		this.height = height;
 		this.type = type;
 		this.point = point;
 		
@@ -32,22 +32,23 @@ public class GenericEntity {
 		BodyDef inf = new BodyDef();
 		inf.type = this.type;
 		inf.position.set(this.point.x, this.point.y);
+		inf.fixedRotation = true;
 		//create the effective body 
 		this.body = world.createBody(inf);
 		//create a shape 
 		PolygonShape shape = new PolygonShape(); 	
 		shape.setAsBox(this.width, this.height);
 		//add the shape to body
-		this.body.createFixture(shape, 1);
+		this.body.createFixture(shape, 1.0f);
 		//delete the shape
 		shape.dispose();
+
 		
 	}
+	
 	//la uso quando devo attaccare l'immagine al corpo
 	public Body getBody() {
 		return this.body;
 	}
 	
-	
-
 }

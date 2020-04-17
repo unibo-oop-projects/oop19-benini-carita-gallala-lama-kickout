@@ -1,6 +1,7 @@
 package com.mygdx.game;
 
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
+import java.awt.Point;
 import com.mygdx.game.Entity.Type;
 
 public class Floor {

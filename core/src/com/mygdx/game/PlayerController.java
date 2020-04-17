@@ -8,7 +8,10 @@ import com.badlogic.gdx.scenes.scene2d.InputListener;
  * maps actual keys to the character controls*/
 public class PlayerController extends InputListener {
 	
+	//è una classe creata da lui sul momento con un costruttore nuovo vuoto
 	public class KeyMapping {
+		//questi valori sono settati da lui in ThekickOutGame manualmente, per quello sono pubblici
+		//una cosa sbagliata dopo l'altra 
 		public int leftKey;
 		public int rightKey;
 		public int upKey;
@@ -33,7 +36,7 @@ public class PlayerController extends InputListener {
 	
 	@Override
 	public boolean keyDown(InputEvent event, int keycode) {
-		System.out.println(mapping.aKey);
+		System.out.println(mapping.aKey+" "+keycode);
 		if(keycode == mapping.bKey) {
 			System.out.println("sto accando");
 			player.tryAttack();
@@ -42,6 +45,8 @@ public class PlayerController extends InputListener {
 			System.out.println("sono dentro "+keycode);
 			player.tryJump();
 		}
+		//quando il tasto va giu lui setta vero il movimento e quindi lui si muove, appena alzi il tasto richiama
+		//keyup e la funzione corrispondente che mette a false il movimento
 		if(keycode == mapping.rightKey) {
 			player.tryMoveRight();
 		}
@@ -63,6 +68,7 @@ public class PlayerController extends InputListener {
 		return true;	
 	}
 	
+	//anche questo non serve a nulla, è qui per il gusto del cazzo
 	public KeyMapping getMapping() {
 
 		return mapping;
