@@ -14,7 +14,6 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import java.awt.Point;
 
 public class PlayMap extends ApplicationAdapter {
-	//in gioco le classi Genericcontroller,genericplayer e generic entity
 	private World world;
 	private Box2DDebugRenderer debugRenderer;
 	private OrthographicCamera camera;
@@ -48,12 +47,12 @@ public class PlayMap extends ApplicationAdapter {
 		platform = new GenericEntity(new Point(Gdx.graphics.getWidth()/2,Gdx.graphics.getHeight()/4),Gdx.graphics.getWidth()/4, 50, BodyType.StaticBody, world);
 		
 		player = new GenericEntity(new Point(Gdx.graphics.getWidth()/2-150,Gdx.graphics.getHeight()/4+100),50, 50, BodyType.DynamicBody, world);
-		playercontr = new GenericController(player.getBody(), Keys.Q, Keys.D, Keys.SPACE);
-		playermanager = new GenericPlayer(playercontr,player.getBody());
+		playercontr = new GenericController(player.getBody(), Keys.A, Keys.D, Keys.SPACE);
+		playermanager = new GenericPlayer(playercontr,player.getBody(), true);
 		
 		player2 = new GenericEntity(new Point(Gdx.graphics.getWidth()/2,Gdx.graphics.getHeight()/4+100),50, 50, BodyType.DynamicBody, world);
 		playercontr2 = new GenericController(player2.getBody(), Keys.LEFT, Keys.RIGHT, Keys.UP);
-		player2manager = new GenericPlayer(playercontr2,player2.getBody());
+		player2manager = new GenericPlayer(playercontr2,player2.getBody(), false);
 		
 		
 		
