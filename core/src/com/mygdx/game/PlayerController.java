@@ -39,19 +39,19 @@ public class PlayerController extends InputListener {
 		System.out.println(mapping.aKey+" "+keycode);
 		if(keycode == mapping.bKey) {
 			System.out.println("sto accando");
-			player.tryAttack();
+			//player.tryAttack();
 		}
 		if(keycode == mapping.aKey) {
 			System.out.println("sono dentro "+keycode);
-			player.tryJump();
+			//player.tryJump();
 		}
 		//quando il tasto va giu lui setta vero il movimento e quindi lui si muove, appena alzi il tasto richiama
 		//keyup e la funzione corrispondente che mette a false il movimento
 		if(keycode == mapping.rightKey) {
-			player.tryMoveRight();
+			//player.tryMoveRight();
 		}
 		if(keycode == mapping.leftKey) {
-			player.tryMoveLeft();
+			//player.tryMoveLeft();
 		}
 		
 		return true;	
@@ -60,10 +60,10 @@ public class PlayerController extends InputListener {
 	public boolean keyUp(InputEvent event, int keycode) {
 		
 		if(keycode == mapping.rightKey) {
-			player.voidMoveRight();
+			//player.voidMoveRight();
 		}
 		if(keycode == mapping.leftKey) {
-			player.voidMoveLeft();
+			//player.voidMoveLeft();
 		}
 		return true;	
 	}

@@ -1,99 +1,98 @@
 package com.mygdx.game;
 
-import com.badlogic.gdx.Gdx;
+import java.util.Optional;
 import com.badlogic.gdx.InputProcessor;
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
+import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
+import com.badlogic.gdx.physics.box2d.joints.WeldJointDef;
+import com.badlogic.gdx.utils.Timer;
+import com.badlogic.gdx.utils.Timer.Task;
 
 public class GenericController2 implements InputProcessor{
 	
 	private int left;
 	private int right;
 	private int jump;
+	private int attack;
 	private Body body;
+	
+	Player player;
+	
+	Timer.Task ciao;
+	Timer.Task destroy;
 
-
-	public GenericController2(Body body,int left, int right, int jump) {
+	public GenericController2(Body body,int left, int right, int jump,int attack) {
 		this.body =  body;
 		this.left = left;
 		this.right = right;
 		this.jump = jump;
+		this.attack = attack;
+		player = (Player)body.getUserData();
+		
+		ciao = new Task() {
+			@Override
+			public void run() {
+				player.setCurrentStatus(Status.IDLE);
+			}
+		};
 	}
-
+	
+	private void manageJoint(Body playerBody, Body attackBody) {
+		WeldJointDef def = new WeldJointDef();
+    	
+    	def.collideConnected = false;
+    	def.bodyA = playerBody;
+    	def.bodyB = attackBody;
+    	
+    	def.initialize(playerBody, attackBody, playerBody.getPosition());
+    	playerBody.getWorld().createJoint(def);
+    	
+    	
+	}
+	
 	@Override
 	public boolean keyDown(int keycode) {
-		System.out.println("ciao");
-		if(Gdx.input.isKeyPressed(this.left)) {
 			
-			body.setLinearVelocity(-(10*3), body.getLinearVelocity().y);
-			
-		}
-
-		
-		
-		
-		
-		/*
-		if(Gdx.input.isKeyPressed(this.left)) {
-			body.setLinearVelocity(-(10*3), body.getLinearVelocity().y);
-			
-		}
-		*/
-		if(Gdx.input.isKeyPressed(this.right)) {
-            
-            body.setLinearVelocity(10*10, body.getLinearVelocity().y);
-            //body.applyLinearImpulse(new Vector2(3000000,0), player.getPosition(),true);
-            //player.setLinearVelocity(new Vector2(10f,0f));
-            
+		if(keycode == this.attack) {
+        	//attacco
         }
-		
-        if(Gdx.input.isKeyJustPressed(this.jump)) {
-    		//System.out.println("c");
-            //player.applyForceToCenter(0, 9000000, false);
-            //player.applyLinearImpulse(new Vector2(0.0f, 3000000), player.getPosition(),true);
-            //b.applyLinearImpulse(new Vector2(0,xSpeed*1000),b.getPosition() , true);
-            //body.setLinearVelocity(0, 10*10);
-        	//body.applyForceToCenter(0, 9000000, false);
-        	body.applyLinearImpulse(new Vector2(0.0f, 900000*10), body.getPosition(),true);
-        	
+        if(keycode == this.left) {
+        	body.setLinearVelocity(-90, body.getLinearVelocity().y);
+        	player.setCurrentDirection(false);
+        }
+        if(keycode == this.right) {
+        	body.setLinearVelocity(90, body.getLinearVelocity().y);        	
+        	player.setCurrentDirection(true);
         }
         
-        
-   
-      
+        if(keycode == this.jump) {
+            body.setLinearVelocity(body.getLinearVelocity().x, 100);
+            player.setCurrentStatus(Status.JUMP);
+        	ciao.cancel();
+			Timer.schedule(ciao, 1);
+        }
 	
-	
-	//il corpo che deve avere alla fine
-	/*public void movements(){
-	 * 
-	 * 		
-	 * switch (keytyped) {
-		case this.left:
-				if  quello premuto fai
-			
-			break;
-
-		default:
-			break;
-		}
-
-	 * 
-	 * }
-	 * 
-	 */
 		return false;
 	}
 
 	@Override
 	public boolean keyUp(int keycode) {
-		// TODO Auto-generated method stub
+		if(keycode == this.left || keycode == this.right) {
+			body.setLinearVelocity(0, 0);
+			//body.setAwake(false);
+			//body.setAwake(true);
+			player.setCurrentStatus(Status.IDLE);
+		}
+		
+		
+		//body.applyLinearImpulse(new Vector2(300, 0), body.getPosition(),true);
 		return false;
 	}
 
 	@Override
 	public boolean keyTyped(char character) {
-		// TODO Auto-generated method stub
-		return false;
+
+		return true;
 	}
 
 	@Override
@@ -126,4 +125,5 @@ public class GenericController2 implements InputProcessor{
 		return false;
 	}
 
+	
 }
