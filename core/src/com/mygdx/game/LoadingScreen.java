@@ -23,13 +23,13 @@ public class LoadingScreen implements Screen{
 	private float elapsedTime;
 	private AnimationManaged animation_bars;
 	private String animation_folder = "Loading_images";
-	//private MenuScreen nextScreen;
+	private MenuScreen nextScreen;
 	
 	private final Game mainscreen;
 	
 	private long start_loading_time;
 	private long attual_loading_time;
-	/*
+	
 	private PlayerGUI player1;
 	private GenericSwitchImages managerpl1;
 	private GenericAssets playersassets;
@@ -39,7 +39,7 @@ public class LoadingScreen implements Screen{
 	private MapGUI map;
 	private GenericSwitchImages managermap;
 	private GenericAssets mapassets;
-	*/
+	
 	private final Point animationposition;
 
 	public LoadingScreen(Game mainscreen) {
@@ -47,7 +47,7 @@ public class LoadingScreen implements Screen{
 		this.animationposition = new Point(125, 0);
 		
 		this.mainscreen = mainscreen;
-		/*
+		
 		this.playersassets = new GenericAssets("Map_images");
 		
 		player1 = new PlayerGUI();
@@ -62,7 +62,7 @@ public class LoadingScreen implements Screen{
 		
 		this.nextScreen = new MenuScreen(mainscreen,this.player1,this.player2,this.map);
 		//this.nextScreen = nextscreen;
-		*/
+		
 	}
 	
 	public void show() {
@@ -98,7 +98,7 @@ public class LoadingScreen implements Screen{
 		
 		if(this.isTimeToMenusScreen()) {
 			//this.mainscreen.setScreen(new MenuScreen(this.mainscreen));
-			//this.mainscreen.setScreen(this.nextScreen);
+			this.mainscreen.setScreen(this.nextScreen);
 		}
 		
 	}
