@@ -2,16 +2,32 @@ package com.mygdx.game;
 
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Input.Keys;
+import com.badlogic.gdx.InputAdapter;
+import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.physics.box2d.Body;
+import com.badlogic.gdx.physics.box2d.BodyDef;
 import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
 import com.badlogic.gdx.physics.box2d.World;
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.Group;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Dialog;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import java.awt.Point;
+
 
 public class PlayMap extends ApplicationAdapter {
 	private World world;
@@ -30,11 +46,14 @@ public class PlayMap extends ApplicationAdapter {
 	private GenericEntity platform;
 	
 
-
+	private AnimationManaged animation_bars;
+	//private String animation_folder = "prova";
+	private SpriteBatch batch;
+	private float elapsedTime;
     @Override
     public void create () {
     	//TODO creare un controllo cosi che i due player non possano avere gli stessi comandi, idea: una una mappa o un set
-    	stage =  new Stage(new ScreenViewport());
+    	//stage =  new Stage(new ScreenViewport());
     	
     	camera = new OrthographicCamera();
 		camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
@@ -55,17 +74,30 @@ public class PlayMap extends ApplicationAdapter {
 		player2manager = new GenericPlayer(playercontr2,player2.getBody(), false);
 		
 		
+		//this.animation_bars = new AnimationManaged(this.animation_folder);
+		batch = new SpriteBatch();
 		
+		GenericController2 p1 = new GenericController2(player.getBody(), Keys.Q, Keys.D, Keys.SPACE);
+		GenericController2 p2 = new GenericController2(player2.getBody(), Keys.LEFT, Keys.RIGHT, Keys.UP);
+		
+		InputMultiplexer multiplexer = new InputMultiplexer();
+		multiplexer.addProcessor(p1);
+		multiplexer.addProcessor(p2);
+		Gdx.input.setInputProcessor(multiplexer);
     }
 
     @Override
     public void render() {
+    	this.elapsedTime += Gdx.graphics.getDeltaTime();
     	Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
     	world.step(1 / 30f, 8, 3);
     	
-    	playermanager.act(Gdx.graphics.getDeltaTime());
-    	player2manager.act(Gdx.graphics.getDeltaTime());
-    
+    	//playermanager.act(Gdx.graphics.getDeltaTime());
+    	//player2manager.act(Gdx.graphics.getDeltaTime());
+    	this.batch.begin();
+		//this.batch.draw(this.animation_bars.getLoadingbar().getKeyFrame(this.elapsedTime, true), player.getBody().getPosition().x-50, player.getBody().getPosition().y-50);
+		this.batch.end();
+		
     	debugRenderer.render(world, camera.combined);
 
     }
@@ -77,6 +109,7 @@ public class PlayMap extends ApplicationAdapter {
 
     @Override
     public void dispose() {
+    	
 
     }
 
