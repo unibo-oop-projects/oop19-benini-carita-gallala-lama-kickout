@@ -35,5 +35,9 @@ public class AnimationManaged {
 	public Animation<TextureRegion> getLoadingbar() {
 		return this.loadingbar;
 	}
+	
+	public long getAnimationDuration() {
+		return (long) (this.loadingbar.getAnimationDuration()*1000);
+	}
 
 }

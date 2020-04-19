@@ -68,7 +68,6 @@ public class MapGUI implements GenericGUI{
 	public Sprite getSelected() {
 		//this.selected = this.selected;
 		this.selected.setSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-		
 		return this.selected;
 	}
 
@@ -129,6 +128,8 @@ public class MapGUI implements GenericGUI{
 		this.selected = selected;
 		
 	}
-
+	public void setIndexselected(int indexselected) {
+		
+	}
 
 }

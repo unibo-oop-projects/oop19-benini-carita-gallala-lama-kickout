@@ -3,10 +3,10 @@ package com.mygdx.game;
 import com.badlogic.gdx.physics.box2d.BodyDef.*;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.*;
-import java.awt.Point;
+
 import com.badlogic.gdx.utils.Timer;
 import com.badlogic.gdx.utils.Timer.Task;
-
+import java.awt.Point;
 public class GenericPlayer extends GenericEntity{
 
 	//Contiene gli stati possibili del player

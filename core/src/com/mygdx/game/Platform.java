@@ -16,7 +16,7 @@ public class Platform extends GenericEntity{
 		this.getBody().setUserData(this);
 		this.width = width;
 		this.height = height;
-		this.point = new Point((int) (point.x-(width/2)), (int) (point.y-(height/2)));
+		this.point = new Point((int)(point.x-(width/2)),(int) (point.y-(height/2)));
 	}
 	
 	public float getWidth() {

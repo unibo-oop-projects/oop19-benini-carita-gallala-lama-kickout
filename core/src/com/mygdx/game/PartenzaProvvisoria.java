@@ -8,7 +8,7 @@ import com.badlogic.gdx.physics.box2d.*;
 import com.badlogic.gdx.physics.box2d.BodyDef.*;
 import java.awt.Point;
 
-public class PartenzaProvvisoria extends Game{
+public class PartenzaProvvisoria {
 	private PlayMap playmap;
 	
 	
@@ -34,6 +34,7 @@ public class PartenzaProvvisoria extends Game{
 	private OrthographicCamera camera;
 	
 	private static final int PPM = 5;
+	/*
 	@Override
 	public void create() {
 		
@@ -48,14 +49,14 @@ public class PartenzaProvvisoria extends Game{
 		this.trapview = new TrapView();
 		this.playersView = new PlayersView("nome1", "nome2");
 		this.playmap = new PlayMap(this.world,this.camera, this.playersView,this.trapview);
-		this.platformpos = new Point((int)camera.viewportWidth/2,(int) (camera.viewportHeight/2)-25);
+		
 		//la piattaforma non ha controller quindi non la passo per il momento, dovrai farlo più avanti dato che ti serve sapere le varie informazioni cosi da disegnare l'immagine
-		//this.platformpos = new Point(camera.viewportWidth/2,(camera.viewportHeight/2)-25);
+		this.platformpos = new Point(camera.viewportWidth/2,(camera.viewportHeight/2)-25);
 		platform = new Platform(this.platformpos,camera.viewportWidth/2+30, 12, BodyType.StaticBody, world,0f);
 		
 		
-		Point pos = new Point(this.platformpos.x, this.platformpos.y+50);
-		this.trap = new Trappola(pos, 5, 5, BodyType.StaticBody, this.world, 0); 
+
+		this.trap = new Trappola(this.platformpos.translate(0, 50), 5, 5, BodyType.StaticBody, this.world, 0); 
 		this.trapcontrol = new ControllerTrap(this.trap, this.trapview);
 		
 		this.player1pos = new Point(this.platformpos.x,this.platformpos.y+20);
@@ -71,6 +72,41 @@ public class PartenzaProvvisoria extends Game{
 		
 		this.setScreen(this.playmap);
 		
+	}
+	*/
+	public PartenzaProvvisoria(Game game, InformationForMap info) {
+		camera = new OrthographicCamera();
+		
+		camera.setToOrtho(false, Gdx.graphics.getWidth()/PPM, Gdx.graphics.getHeight()/PPM);
+		
+		//TODO renderla una costastante
+		float gravity = (float) -(9.8*20);
+		world = new World(new Vector2(0,gravity), true);
+		this.trapview = new TrapView();
+		this.playersView = new PlayersView("Player"+info.getImgplayer1(), "nome2");
+		this.playmap = new PlayMap(this.world,this.camera, this.playersView,this.trapview,info.getImgmap());
+		
+		//la piattaforma non ha controller quindi non la passo per il momento, dovrai farlo più avanti dato che ti serve sapere le varie informazioni cosi da disegnare l'immagine
+		this.platformpos = new Point((int)camera.viewportWidth/2,(int)(camera.viewportHeight/2)-25);
+		platform = new Platform(this.platformpos,camera.viewportWidth/2+30, 12, BodyType.StaticBody, world,0f);
+		
+		
+
+		this.trap = new Trappola(new Point(this.platformpos.x, this.platformpos.y+50), 5, 5, BodyType.StaticBody, this.world, 0); 
+		this.trapcontrol = new ControllerTrap(this.trap, this.trapview);
+		
+		this.player1pos = new Point(this.platformpos.x,this.platformpos.y+20);
+		player = new GenericPlayer(this.player1pos,10, 15, BodyType.DynamicBody, world,0,true);
+		p1 = new GenericController2(this.player,this.playersView, Keys.Q, Keys.D, Keys.SPACE,Keys.F);
+		
+		this.player2pos = new Point(this.platformpos.x+20,this.platformpos.y+20);
+		player2 = new GenericPlayer(this.player2pos,10, 15, BodyType.DynamicBody, world,0,false);
+		p2 = new GenericController2(player2,this.playersView, Keys.LEFT, Keys.RIGHT, Keys.UP,Keys.M);
+		
+		
+		contact = new ProvaContatto(this.playmap);
+		
+		game.setScreen(this.playmap);
 	}
 
 }

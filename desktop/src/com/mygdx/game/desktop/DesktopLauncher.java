@@ -15,7 +15,7 @@ public class DesktopLauncher {
 		//config.width = 1200;
 		//new LwjglApplication(new PlayMap(), config);
 		//new LwjglApplication(new MyGdxGame(), config);
-		//new LwjglApplication(new MainGame(), config);
-		new LwjglApplication(new PartenzaProvvisoria(), config);
+		new LwjglApplication(new MainGame(), config);
+		//new LwjglApplication(new PartenzaProvvisoria(), config);
 	}
 }

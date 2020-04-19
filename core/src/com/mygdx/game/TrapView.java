@@ -18,8 +18,8 @@ public class TrapView {
 	
 	public void setModel(Trappola model) {
 		this.model = model;
-		this.point = new Point((int) (this.model.getBody().getPosition().x-this.model.getWidth()/2), 
-							   (int) (this.model.getBody().getPosition().y-this.model.getHeight()/2));
+		this.point = new Point((int)(this.model.getBody().getPosition().x-this.model.getWidth()/2), 
+							   (int)(this.model.getBody().getPosition().y-this.model.getHeight()/2));
 	}
 	
 	public void drawTrap(SpriteBatch batch) {

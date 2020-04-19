@@ -18,9 +18,10 @@ public class PlayersView {
 
 	private static final int PPM = 5;
 	public PlayersView(String player1, String player2) {
+		System.out.println(player1);
 		this.multiplexer = new InputMultiplexer();
 		this.players = new LinkedList<GenericPlayer>();
-		this.ramzi = new AnimationManager("Player1");
+		this.ramzi = new AnimationManager(player1);
 		
 		Gdx.input.setInputProcessor(multiplexer);
 		
@@ -37,7 +38,7 @@ public class PlayersView {
 			this.elapsedTime2+=Gdx.graphics.getDeltaTime()/1.5;
 
 			batch.draw(this.ramzi.getAnimation(player.getCurrentStatus()).getKeyFrame(elapsedTime2,true),
-        			player.getBody().getPosition().x-5, player.getBody().getPosition().y-10,
+        			player.getBody().getPosition().x-5, player.getBody().getPosition().y-7,
                     5f, 0f,
                     this.ramzi.getAnimation(player.getCurrentStatus()).getKeyFrame(elapsedTime2,true).getRegionWidth()*0.3f, 
     				this.ramzi.getAnimation(player.getCurrentStatus()).getKeyFrame(elapsedTime2,true).getRegionHeight()*0.35f,
@@ -102,7 +103,7 @@ public class PlayersView {
 				maxh = temp2;
 			}
 		} 
-		return new Point((int)maxw, (int)maxh);
+		return new Point(maxw, maxh);
 	}
 	
 	private Point getEffetivePosition(Vector2 position, float width, float height,OrthographicCamera camera) {

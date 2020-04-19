@@ -27,6 +27,7 @@ public class PlayerGUI implements GenericGUI{
 	private final float tableplayerswidth = 150;
 	private final float tableplayersheigth = 75;
 	//private GenericSwitchImages managerimages;
+	private int indexselected;
 	
 	public PlayerGUI() {
 		
@@ -94,6 +95,14 @@ public class PlayerGUI implements GenericGUI{
 		this.selected = selected;
 	}
 	
+	public int getIndexselected() {
+		return this.indexselected;
+	}
+
+	public void setIndexselected(int indexselected) {
+		this.indexselected = indexselected;
+	}
+
 	
 	
 }

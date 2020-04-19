@@ -1,7 +1,6 @@
 package com.mygdx.game;
 
 
-import java.awt.Point;
 import java.util.Optional;
 
 import com.badlogic.gdx.*;
@@ -10,7 +9,7 @@ import com.badlogic.gdx.graphics.g2d.*;
 import com.badlogic.gdx.scenes.scene2d.*;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.utils.viewport.*;
-
+import java.awt.Point;
 
 
 public class LoadingScreen implements Screen{
@@ -39,16 +38,13 @@ public class LoadingScreen implements Screen{
 	private MapGUI map;
 	private GenericSwitchImages managermap;
 	private GenericAssets mapassets;
-	
 	private final Point animationposition;
-
+	
 	public LoadingScreen(Game mainscreen) {
-		
 		this.animationposition = new Point(125, 0);
-		
 		this.mainscreen = mainscreen;
 		
-		this.playersassets = new GenericAssets("Map_images");
+		this.playersassets = new GenericAssets("PlayerImage");
 		
 		player1 = new PlayerGUI();
 		this.managerpl1 = new GenericSwitchImages(player1,this.playersassets);
@@ -116,7 +112,6 @@ public class LoadingScreen implements Screen{
 	public void hide() {
 		this.dispose();
 	}
-/*
 	//check if the animation of loading bar is finished
 	private boolean isTimeToMenusScreen() {
 		attual_loading_time = System.currentTimeMillis();
@@ -126,5 +121,5 @@ public class LoadingScreen implements Screen{
 		}
 		return false;
 	}
-*/	
+	
 }

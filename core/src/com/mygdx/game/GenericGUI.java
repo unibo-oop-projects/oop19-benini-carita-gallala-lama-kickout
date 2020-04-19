@@ -13,6 +13,7 @@ public interface GenericGUI {
 	public ImageButton getArrowimagesx();
 	public void setListener(ClickListener listener);
 	public void setSelected(Sprite selected);
+	public void setIndexselected(int indexselected);
 
 
 }

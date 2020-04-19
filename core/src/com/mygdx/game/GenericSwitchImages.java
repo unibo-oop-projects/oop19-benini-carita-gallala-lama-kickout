@@ -40,6 +40,7 @@ public class GenericSwitchImages {
 				//selected = images.get(indexS);
 				selected = assets.getSprite(indexS);
 				GUI.setSelected(selected);
+				GUI.setIndexselected(indexS);
 				GUI.getTableplayers().clear();
 				GUI.getTableplayers().add(new Image(selected.getTexture()));
 				

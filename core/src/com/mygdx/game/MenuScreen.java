@@ -128,6 +128,8 @@ public class MenuScreen implements Screen{
 		if(playbutton.isPressed()) {
 			if(isAllSet()) {
 				//this.mainscreen.setScreen(new PlayMap(new InformationForMap(this.player1.getPlayertext(), this.player2.getPlayertext(), this.player1.getSelected(), this.player2.getSelected(), this.map.getSelected())));	
+				new PartenzaProvvisoria(this.mainscreen,
+				new InformationForMap(this.player1.getPlayertext(), this.player2.getPlayertext(), this.player1.getIndexselected(), this.player2.getIndexselected(), this.map.getSelected()));
 			}else {
 				dialog.show(stagedialog);
 			}

@@ -63,6 +63,7 @@ public class MovementListener implements InputProcessor{
 	public boolean keyDown(int keycode) {
 		//il jump ha la priorità insieme all'attacco
 		if (this.body.getCurrentStatus() != Status.HIT) {
+			
 			if(keycode == this.jump) {
 				body.getBody().setLinearVelocity(body.getBody().getLinearVelocity().x, 100);
 		            this.servito = this.jump;
@@ -72,16 +73,18 @@ public class MovementListener implements InputProcessor{
 				if(keycode == this.attack) {
 		        	//ciao.cancel();
 					//Timer.schedule(ciao, 0.6f);
+					
 					this.body.setCurrentStatus(Status.ATTACK1);
+					this.body.getBody().setLinearVelocity(0, this.body.getBody().getLinearVelocity().y);
 					tryAttack();
 					this.servito = this.attack;
 					this.flagAttack =true;
-					
 		        	body.setCurrentStatus(Status.ATTACK1);
 		        	this.view.setElapsedTime2(0);
 		        }
 				//movimento sinistra e sinistra
 		        if(this.enter(keycode)) {
+		        	
 					this.doMovement();
 						
 				}

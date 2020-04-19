@@ -26,7 +26,7 @@ public class GenericAssets {
 		LinkedList<Sprite> temp = new LinkedList<>();
 		
 		for (int i = 0; i < this.folder_length; i++) {
-				temp.add(new Sprite(new Texture(folder+"/map"+i+".jpg")));	
+				temp.add(new Sprite(new Texture(folder+"/"+i+".jpg")));	
 				System.out.println("temp");
 		}
 		

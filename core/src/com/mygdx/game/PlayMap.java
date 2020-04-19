@@ -24,16 +24,17 @@ public class PlayMap implements Screen {
 	private PlayersView playersView;
 	private TrapView trapview;
 
-	public PlayMap(World world, OrthographicCamera camera, PlayersView playersView, TrapView trapview) {
+	public PlayMap(World world, OrthographicCamera camera, PlayersView playersView, TrapView trapview,Sprite background) {
 		this.world = world;
 		this.camera = camera;
 		this.playersView = playersView;
 		this.trapview = trapview;
 		this.batch = new SpriteBatch();
+		this.background = background;
 	}
 
 	public void show() {
-		this.background = new Sprite(new Texture("4.jpg"));
+		//this.background = new Sprite(new Texture("4.jpg"));
 		this.platformImage = new Texture("images.png");
 		this.platformImage2 = new Texture("1200px-SSBU-Battlefield.png");
 		//TODO creare un controllo cosi che i due player non possano avere gli stessi comandi, idea: una una mappa o un set
@@ -56,7 +57,7 @@ public class PlayMap implements Screen {
     	this.playersView.drawPlayers(this.batch, this.elapsedTime);
 		this.batch.end();
 		
-    	//debugRenderer.render(world, camera.combined); 
+    	debugRenderer.render(world, camera.combined); 
 	}
 	public void resize(int width, int height) {
     	batch.setProjectionMatrix(camera.combined);	
