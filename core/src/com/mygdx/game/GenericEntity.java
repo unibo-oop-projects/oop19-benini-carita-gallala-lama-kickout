@@ -1,6 +1,7 @@
 package com.mygdx.game;
 
 import java.awt.Point;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.BodyDef;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
@@ -56,5 +57,9 @@ public abstract class GenericEntity{
 		return this.body;
 	}
 
-	
+	public Point getPosition() {
+		Vector2 v2 = new Vector2(this.getBody().getPosition());
+		this.position = new Point((int) v2.x, (int)v2.y);
+		return position;
+	}
 }

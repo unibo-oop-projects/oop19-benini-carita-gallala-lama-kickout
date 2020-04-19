@@ -1,19 +1,22 @@
 package com.mygdx.game;
 
-public enum Status {
-	//Gli stati possibili di animazioni che si possono controllare
-	IDLE("idle"),
-	WALK("walk"),
-	JUMP("jump"),
-	ATTACK1("attack1");
+
+	public enum Status {
 		
-	public String getString() {
-		return string;
-	}
+		IDLE("idle"),
+		WALK("walk"),
+		JUMP("jump"),
+		HIT("hit"),
+		ATTACK("attack");
 		
-	private final String string;
-	private Status(String string) {
-		this.string=string;
+		public String getString() {
+			return string;
+		}
+		
+		private final String string;
+		private Status(String string) {
+			this.string=string;
 			
-	}
-};
+		}
+	};
+

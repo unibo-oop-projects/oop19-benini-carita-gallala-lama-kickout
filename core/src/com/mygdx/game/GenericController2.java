@@ -15,6 +15,7 @@ public class GenericController2 implements InputProcessor{
 	private int jump;
 	private int attack;
 	private Body body;
+	private Optional<Attack> atk1;
 	
 	Player player;
 	
@@ -28,6 +29,15 @@ public class GenericController2 implements InputProcessor{
 		this.jump = jump;
 		this.attack = attack;
 		player = (Player)body.getUserData();
+		atk1 = Optional.empty();
+		
+		destroy = new Task() {
+			@Override
+			public void run() {
+				atk1.get().getBody().getWorld().destroyBody(atk1.get().getBody());
+				atk1 = Optional.empty();
+			}
+		};
 		
 		ciao = new Task() {
 			@Override
@@ -50,40 +60,54 @@ public class GenericController2 implements InputProcessor{
     	
 	}
 	
+	private void tryAttack() {
+		if (!this.atk1.isPresent()) {
+    		player.setCurrentStatus(Status.ATTACK);
+        	atk1 = Optional.ofNullable(new Attack(player, 10, 10, 10, BodyType.DynamicBody));
+        	manageJoint(player.getBody(), atk1.get().getBody());
+        	Timer.schedule(destroy, 0.4f);
+		}
+	}
+	
 	@Override
 	public boolean keyDown(int keycode) {
+		
+		if (this.player.getCurrentStatus() != Status.HIT) {
 			
-		if(keycode == this.attack) {
-        	//attacco
-        }
-        if(keycode == this.left) {
-        	body.setLinearVelocity(-90, body.getLinearVelocity().y);
-        	player.setCurrentDirection(false);
-        }
-        if(keycode == this.right) {
-        	body.setLinearVelocity(90, body.getLinearVelocity().y);        	
-        	player.setCurrentDirection(true);
-        }
-        
-        if(keycode == this.jump) {
-            body.setLinearVelocity(body.getLinearVelocity().x, 100);
-            player.setCurrentStatus(Status.JUMP);
-        	ciao.cancel();
-			Timer.schedule(ciao, 1);
-        }
-	
+			if(keycode == this.attack) {
+	        	tryAttack();
+	        }
+	        if(keycode == this.left) {
+	        	body.setLinearVelocity(-90, body.getLinearVelocity().y);
+	        	player.setCurrentDirection(false);
+	        }
+	        if(keycode == this.right) {
+	        	body.setLinearVelocity(90, body.getLinearVelocity().y);        	
+	        	player.setCurrentDirection(true);
+	        }
+	        
+	        if(keycode == this.jump) {
+	            body.setLinearVelocity(body.getLinearVelocity().x, 100);
+	            player.setCurrentStatus(Status.JUMP);
+	        	ciao.cancel();
+				Timer.schedule(ciao, 1);
+	        }
+		}
 		return false;
 	}
 
 	@Override
 	public boolean keyUp(int keycode) {
-		if(keycode == this.left || keycode == this.right) {
-			body.setLinearVelocity(0, 0);
-			//body.setAwake(false);
-			//body.setAwake(true);
-			player.setCurrentStatus(Status.IDLE);
-		}
 		
+		if (this.player.getCurrentStatus() != Status.HIT) {
+			if(keycode == this.left || keycode == this.right) {
+				body.setLinearVelocity(0, 0);
+				//body.setAwake(false);
+				//body.setAwake(true);
+				player.setCurrentStatus(Status.IDLE);
+				
+			}
+		}
 		
 		//body.applyLinearImpulse(new Vector2(300, 0), body.getPosition(),true);
 		return false;
