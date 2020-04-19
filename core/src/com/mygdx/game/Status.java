@@ -1,22 +1,22 @@
 package com.mygdx.game;
 
 
-	public enum Status {
+public enum Status {
 		
-		IDLE("idle"),
-		WALK("walk"),
-		JUMP("jump"),
-		HIT("hit"),
-		ATTACK("attack");
+	IDLE("idle"),
+	WALK("walk"),
+	JUMP("jump"),
+	HIT("hit"),
+	ATTACK1("attack1");
 		
-		public String getString() {
-			return string;
-		}
+	public String getString() {
+		return string;
+	}
 		
-		private final String string;
-		private Status(String string) {
-			this.string=string;
+	private final String string;
+	private Status(String string) {
+		this.string=string;
 			
-		}
-	};
+	}
+};
 

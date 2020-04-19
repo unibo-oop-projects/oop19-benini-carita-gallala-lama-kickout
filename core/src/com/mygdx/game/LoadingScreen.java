@@ -116,6 +116,7 @@ public class LoadingScreen implements Screen{
 	public void hide() {
 		this.dispose();
 	}
+/*
 	//check if the animation of loading bar is finished
 	private boolean isTimeToMenusScreen() {
 		attual_loading_time = System.currentTimeMillis();
@@ -125,5 +126,5 @@ public class LoadingScreen implements Screen{
 		}
 		return false;
 	}
-	
+*/	
 }

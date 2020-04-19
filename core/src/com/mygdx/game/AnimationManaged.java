@@ -19,7 +19,7 @@ public class AnimationManaged {
 		this.folder_length = new File("../core/assets/"+this.animation_folder).list().length;
 		this.loadingbarframes = new TextureRegion[folder_length];
 		this.loadFramesOfLoadingbars();
-		this.loadingbar = new Animation<>(1f/10f, loadingbarframes);
+		this.loadingbar = new Animation<>(1/10f, loadingbarframes);
 		
 	}
 	
@@ -35,8 +35,5 @@ public class AnimationManaged {
 	public Animation<TextureRegion> getLoadingbar() {
 		return this.loadingbar;
 	}
-	
-	public long getAnimationDuration() {
-		return (long) (this.loadingbar.getAnimationDuration()*1000);
-	}
+
 }

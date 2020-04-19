@@ -1,116 +1,87 @@
 package com.mygdx.game;
 
-import java.awt.Point;
-import com.badlogic.gdx.ApplicationAdapter;
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input.Keys;
-import com.badlogic.gdx.InputMultiplexer;
-import com.badlogic.gdx.graphics.GL20;
-import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
-import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
-import com.badlogic.gdx.physics.box2d.World;
-import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.*;
+import com.badlogic.gdx.graphics.*;
+import com.badlogic.gdx.graphics.g2d.*;
+import com.badlogic.gdx.physics.box2d.*;
 
-public class PlayMap extends ApplicationAdapter {
-	//in gioco le classi Genericcontroller2 e generic entity
+public class PlayMap implements Screen {
+	
 	private World world;
 	private Box2DDebugRenderer debugRenderer;
 	private OrthographicCamera camera;
-	Stage stage;
-	Stage stage2;
-	
-
-	//private GenericEntity player;
-	private Player player;
-	private Point player1pos;
-	private Player player2;
-	private Point player2pos;
-
-	
-	private Platform platform;
-	private Point platformpos;
-	private AnimationManaged animation_bars;
-	private String animation_folder = "prova";
+ 
 	private SpriteBatch batch;
 	private float elapsedTime;
+	private Texture platformImage;
+	private Texture platformImage2;
+	//ho fatto diviso 5 serve per le proporzioni
+	private static final int PPM = 5;
+	//deve essere cambiato assolutamente, forse metto una matrice oppure la metto nel model 
 	
-	private static final int PPM = 4;
+	private Sprite background;
 	
-	
-	AnimationManager animationManager;
-    @Override
-    public void create () {
-    	
-    	camera = new OrthographicCamera();
-		camera.setToOrtho(false, Gdx.graphics.getWidth()/PPM, Gdx.graphics.getHeight()/PPM);
-		//TODO renderla una costastante
-		float gravity = (float) -(9.8*20);
-		world = new World(new Vector2(0,gravity), false);
-		
+	private PlayersView playersView;
+	private TrapView trapview;
+
+	public PlayMap(World world, OrthographicCamera camera, PlayersView playersView, TrapView trapview) {
+		this.world = world;
+		this.camera = camera;
+		this.playersView = playersView;
+		this.trapview = trapview;
+		this.batch = new SpriteBatch();
+	}
+
+	public void show() {
+		this.background = new Sprite(new Texture("4.jpg"));
+		this.platformImage = new Texture("images.png");
+		this.platformImage2 = new Texture("1200px-SSBU-Battlefield.png");
+		//TODO creare un controllo cosi che i due player non possano avere gli stessi comandi, idea: una una mappa o un set
+		//il debug andrà tolto
 		debugRenderer = new Box2DDebugRenderer();
-		debugRenderer.setDrawContacts(true);
 		
-		this.platformpos = new Point((int)camera.viewportWidth/2,(int)camera.viewportHeight/2-25);
-		platform = new Platform(this.platformpos,camera.viewportWidth/2, 12, BodyType.StaticBody, world,0.3f);
-		//per il momento vedo se è qui che lui attacca ma piu avanti sarà il controller ha settarlo e poi il contatto a controllarlo 
-		
-		this.player1pos = new Point(this.platformpos.x,this.platformpos.y+20);
-		player = new Player(this.player1pos,10, 20, BodyType.DynamicBody, world,0.2f, true);
-		GenericController2 p1 = new GenericController2(player.getBody(), Keys.A, Keys.D, Keys.SPACE,Keys.F);
-		
-		this.player2pos = new Point(this.platformpos.x+20,this.platformpos.y+20);
-		player2 = new Player(this.player2pos,10, 20, BodyType.DynamicBody, world,0.2f, false);
-		GenericController2 p2 = new GenericController2(player2.getBody(), Keys.LEFT, Keys.RIGHT, Keys.UP,Keys.M);
-		
-		batch = new SpriteBatch();
-		
-	
-		this.animationManager = new AnimationManager("prova2");
-		
-		InputMultiplexer multiplexer = new InputMultiplexer();
-		multiplexer.addProcessor(p1);
-		multiplexer.addProcessor(p2);
-		
-		Gdx.input.setInputProcessor(multiplexer);
-		
-    }
+	}
 
-    @Override
-    public void render() {
+	public void render(float delta) {
+		
+		//this.playersView.update(this.camera, this.batch);
     	this.elapsedTime += Gdx.graphics.getDeltaTime();
-    	Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
     	world.step(1/60f, 8, 3);
+    	Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
     	this.batch.begin();
-    	this.batch.draw(this.animationManager.getAnimation(this.player.getCurrentStatus()).getKeyFrame(elapsedTime),
-    					player.getBody().getPosition().x-5, player.getBody().getPosition().y-10,
-    					5f, 0f, 10f, 20f,
-    					(player.getCurrentDirection() ? 1 : -1), 1, 0);
-    	
-    	this.batch.draw(this.animationManager.getAnimation(this.player2.getCurrentStatus()).getKeyFrame(elapsedTime),	// Sprite
-						player2.getBody().getPosition().x-5, player2.getBody().getPosition().y-10,						// Posizione X, Y
-						5f, 0f, 10f, 20f,																				// Larghezza/Lunghezza
-						(player2.getCurrentDirection() ? 1 : -1), 1, 0);												// Scala di rotazione
+    	this.drawBackground();
+    	//this.batch.draw(this.platformImage, camera.viewportWidth/2-(camera.viewportWidth/4),(camera.viewportHeight/2)-25-13,camera.viewportWidth/2, 20);
+    	this.batch.draw(this.platformImage2, camera.viewportWidth/2-(camera.viewportWidth/4)-20,(camera.viewportHeight/2)-25-38,camera.viewportWidth-20, 70);
+    	this.trapview.drawTrap(batch);
+    	this.playersView.drawPlayers(this.batch, this.elapsedTime);
 		this.batch.end();
-    	debugRenderer.render(world, camera.combined);
+		
+    	//debugRenderer.render(world, camera.combined); 
+	}
+	public void resize(int width, int height) {
+    	batch.setProjectionMatrix(camera.combined);	
+    	//se davide sceglie il secondo draw non c'è bisogno della riga sottostante
+    	this.background.setSize(Gdx.graphics.getWidth()/PPM, Gdx.graphics.getWidth()/PPM);
+    	
     }
-
-    @Override
-    public void resize(int width, int height) {
-    	//camera.viewportHeight = height/PPM;
-    	//camera.viewportWidth = width/PPM;
-    	//camera.update();
-    	batch.getProjectionMatrix().setToOrtho2D(0, 0, camera.viewportWidth, camera.viewportHeight);
-
-    }
-
+	@Override
+	public void pause() {
+	}
+	@Override
+	public void resume() {	
+	}
+	@Override
+	public void hide() {	
+	}
     @Override
     public void dispose() {
-    	
-
     }
     
-
+    public void setContactListener(ContactListener listener) {
+    	this.world.setContactListener(listener);
+    }
+    private void drawBackground() {
+    	this.background.setCenter(camera.viewportWidth/2, camera.viewportHeight/2);
+    	this.background.draw(batch);
+    }
 }

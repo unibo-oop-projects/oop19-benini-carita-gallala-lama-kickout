@@ -1,0 +1,113 @@
+package com.mygdx.game;
+
+import com.badlogic.gdx.physics.box2d.BodyDef.*;
+import com.badlogic.gdx.physics.box2d.*;
+
+public class ProvaContatto implements ContactListener{
+
+	
+	public ProvaContatto(PlayMap view) {
+		view.setContactListener(this);
+	}
+
+	public void beginContact(Contact contact) {
+		//trappola numero uno, si attiva dopo 5 secondi e ferma il giocatore
+		//una volta toccata viene disattivata per 5 secondi poi ritorna attiva
+		
+		if(contact.getFixtureA().getBody().getUserData() instanceof Trappola || 
+		   contact.getFixtureB().getBody().getUserData() instanceof Trappola) {
+			
+			if(contact.getFixtureA().isSensor()) {
+				Trappola temp = (Trappola)contact.getFixtureA().getBody().getUserData();
+				temp.trap1(contact.getFixtureB().getBody());
+			}else {
+				Trappola temp = (Trappola)contact.getFixtureB().getBody().getUserData();
+				temp.trap1(contact.getFixtureA().getBody());
+			}
+		}
+		
+		System.out.println("inizio contatto");
+		this.playerOnTheGround(contact.getFixtureA().getBody(), contact.getFixtureB().getBody());
+		
+		if ((contact.getFixtureA().getBody().getUserData() instanceof GenericPlayer && contact.getFixtureB().getBody().getUserData() instanceof Attack) ||
+				(contact.getFixtureA().getBody().getUserData() instanceof Attack && contact.getFixtureB().getBody().getUserData() instanceof GenericPlayer)) {
+				if (contact.getFixtureA().getBody().getUserData() instanceof Attack) {
+					((Attack)contact.getFixtureA().getBody().getUserData()).trigger((GenericPlayer) contact.getFixtureB().getBody().getUserData());
+				} else {
+					((Attack)contact.getFixtureB().getBody().getUserData()).trigger((GenericPlayer) contact.getFixtureA().getBody().getUserData());
+				}
+			}
+		
+	}
+
+	@Override
+	public void endContact(Contact contact) {
+		
+		if(isPlayersCollision(contact.getFixtureA().getBody(), contact.getFixtureB().getBody())) {
+			System.out.println("cshvbjhbfd");
+			this.checkPlayer((GenericPlayer)contact.getFixtureA().getBody().getUserData());
+			this.checkPlayer((GenericPlayer)contact.getFixtureB().getBody().getUserData());	
+		}
+		System.out.println("fine contatto");
+		
+	}
+
+	@Override
+	public void preSolve(Contact contact, Manifold oldManifold) {
+		
+	}
+
+	@Override
+	public void postSolve(Contact contact, ContactImpulse impulse) {
+		
+		
+		
+	}
+	private boolean isPlayersCollision(Body pl1, Body pl2) {
+		if(pl1.getUserData() instanceof GenericPlayer && pl2.getUserData() instanceof GenericPlayer) {
+			return true;
+		}
+		return false;
+	}
+	
+	private boolean isStaticCollision(Body pl1, Body pl2) {
+		if((pl1.getUserData() instanceof Platform || pl2.getUserData() instanceof Platform) &&
+		   (pl1.getUserData() instanceof GenericPlayer || pl2.getUserData() instanceof GenericPlayer)) {
+			return true;
+		}	
+		return false;
+	}
+	
+	private void playerOnTheGround(Body pl1, Body pl2) {
+		GenericPlayer player ;
+		if(isStaticCollision(pl1, pl2)) {
+			System.out.println("sono qui");
+			if(pl1.getType().equals(BodyType.StaticBody) ) {
+				player = (GenericPlayer) pl2.getUserData();
+			}else {
+				player = (GenericPlayer) pl1.getUserData();
+			}
+			if(player.getCurrentStatus().equals(Status.JUMP)) {
+				player.setCurrentStatus(Status.IDLE);
+			}
+			this.checkPlayer(player);
+		}
+		
+	}
+	
+	private void checkPlayer(GenericPlayer body) {
+		
+		if(!body.getBody().getLinearVelocity().isZero() && body.getCurrentStatus().equals(Status.IDLE)) {
+			System.out.println("nsccsdcsdcsdcscsdcsdcscsdcsdc");
+			body.getBody().setLinearVelocity(0,0);
+		}
+		
+		if(body.getCurrentStatus().equals(Status.WALK) && body.getCurrentDirection()){
+			body.getBody().setLinearVelocity(45,body.getBody().getLinearVelocity().y);
+		}
+		
+		if(body.getCurrentStatus().equals(Status.WALK) && !body.getCurrentDirection()) {
+			body.getBody().setLinearVelocity(-45,body.getBody().getLinearVelocity().y);
+		}
+	}
+}
