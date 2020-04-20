@@ -55,14 +55,15 @@ public class Fighter extends Entity {
         this.currentDirection = currentDirection;
     }
 
-    public void setHit(float damage, boolean direction) {
+    public void setHit(float damage, Vector2 direction) {
         this.damage += damage;
         if (resetStatusHit.isScheduled()) {
             resetStatusHit.cancel();
         }
         setCurrentStatus(Status.HIT);
         Timer.schedule(resetStatusHit, 0.3f + this.damage / 100);
-        this.getBody().setLinearVelocity(direction ? 25 + damage : - (25 + damage), 60f);
+        float velocity = 100 + damage;
+        this.getBody().setLinearVelocity(direction.x * velocity, direction.y * velocity);
     }
     
     @Override
