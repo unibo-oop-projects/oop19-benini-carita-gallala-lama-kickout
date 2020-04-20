@@ -1,24 +1,25 @@
 package model;
 
+import java.awt.Point;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.*;
 import com.badlogic.gdx.physics.box2d.BodyDef.*;
 import com.badlogic.gdx.utils.Timer;
 import com.badlogic.gdx.utils.Timer.Task;
-import java.awt.Point;
 
-
+/**
+ * An entity subclass that defines and contains the characteristics of a fighter
+ *
+ */
 public class Fighter extends Entity {
-    //Contiene gli stati possibili del player
-    private boolean currentDirection; //TRUE Destra FALSE sinistra
-    //Ricorda il verso in cui il player sta andando
+    private Direction currentDirection;
     private Status currentStatus;
     private float damage;
     private Timer.Task resetStatusHit;
     private String name;
 
-    public Fighter(Point point, float width, float height, BodyType type, World world, float friction,final boolean initialDirection,String name) {
+    public Fighter(Point point, float width, float height, BodyType type, World world, float friction,final Direction initialDirection,String name) {
         super(new Vector2(point.x, point.y), width, height, type, world, friction);
         this.currentStatus = Status.IDLE;
         this.currentDirection = initialDirection;
@@ -42,27 +43,27 @@ public class Fighter extends Entity {
         this.currentStatus = currentStatus;
     }
 
-    public boolean getCurrentDirection() {
+    public Direction getCurrentDirection() {
         return this.currentDirection;
     }
 
-    public void setCurrentDirection(final boolean currentDirection) {
+    public void setCurrentDirection(final Direction currentDirection) {
         this.currentDirection = currentDirection;
     }
 
-    public void setStatus(final Status currentStatus, final boolean currentDirection) {
+    public void setStatus(final Status currentStatus, final Direction currentDirection) {
         this.currentStatus = currentStatus;
         this.currentDirection = currentDirection;
     }
 
-    public void setHit(float damage, boolean direction) {
+    public void setHit(float damage, Direction direction) {
         this.damage += damage;
         if (resetStatusHit.isScheduled()) {
             resetStatusHit.cancel();
         }
         setCurrentStatus(Status.HIT);
         Timer.schedule(resetStatusHit, 0.3f + this.damage / 100);
-        this.getBody().setLinearVelocity(direction ? 25 + damage : - (25 + damage), 60f);
+        this.getBody().setLinearVelocity(getCurrentDirection().equals(Direction.LEFT) ? 25 + damage : - (25 + damage), 60f);
     }
     
     @Override

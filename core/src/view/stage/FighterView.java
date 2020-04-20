@@ -4,10 +4,12 @@ import com.badlogic.gdx.*;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g2d.*;
 import com.badlogic.gdx.math.*;
-import java.awt.Point;
+
+import model.Direction;
 import model.Fighter;
 import utility.Pair;
 
+import java.awt.Point;
 import java.util.LinkedList;
 
 public class FighterView {
@@ -38,7 +40,7 @@ public class FighterView {
                     5f, 0f,
                     player.getY().getAnimation((player.getX()).getCurrentStatus()).getKeyFrame(elapsedTime,true).getRegionWidth()*0.3f,
                     player.getY().getAnimation((player.getX()).getCurrentStatus()).getKeyFrame(elapsedTime,true).getRegionHeight()*0.35f,
-                    (player.getX().getCurrentDirection() ? 1 : -1), 1, 0);
+                    (player.getX().getCurrentDirection().equals(Direction.RIGHT) ? 1 : -1), 1, 0);
         }
         
         

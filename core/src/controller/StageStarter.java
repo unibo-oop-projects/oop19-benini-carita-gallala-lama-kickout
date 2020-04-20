@@ -1,14 +1,15 @@
 package controller;
 
+import java.awt.Point;
+
 import com.badlogic.gdx.*;
 import com.badlogic.gdx.Input.*;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.math.*;
 import com.badlogic.gdx.physics.box2d.*;
 import com.badlogic.gdx.physics.box2d.BodyDef.*;
-import java.awt.Point;
 
-
+import model.Direction;
 import model.Fighter;
 import model.Platform;
 import model.Trap;
@@ -54,24 +55,24 @@ public class StageStarter {
         world = new World(new Vector2(0,gravity), true);
         this.trapview = new TrapView();
         this.playersView = new FighterView();
-        this.playmap = new StageView(this.world,this.camera, this.playersView,this.trapview,info.getImgmap(), game);
+        this.playmap = new StageView(this.world,this.camera, this.playersView,this.trapview,info.getImgmap(),game);
 
         //la piattaforma non ha controller quindi non la passo per il momento, dovrai farlo più avanti dato che ti serve sapere le varie informazioni cosi da disegnare l'immagine
-        this.platformpos = new Point((int)(camera.viewportWidth / 2),(int)((camera.viewportHeight / 2) - 25));
+        this.platformpos = new Point((int) (camera.viewportWidth / 2),(int)((camera.viewportHeight / 2) - 25));
         platform = new Platform(this.platformpos,camera.viewportWidth / 2 + 30, 12, BodyType.StaticBody, world,0f);
 
-        this.trap = new Trap(new Point(this.platformpos.x, this.platformpos.y+50), 5, 5, BodyType.StaticBody, this.world, 0); 
+        this.trap = new Trap(new Point(this.platformpos.x, 50), 5, 5, BodyType.StaticBody, this.world, 0); 
         this.trapcontrol = new TrapController(this.trap, this.trapview);
 
         this.player1pos = new Point(this.platformpos.x,this.platformpos.y + 20);
-        player = new Fighter(this.player1pos,10, 15, BodyType.DynamicBody, world,0,true,"Player"+info.getImgplayer1());
-        p1 = new InputController(this.player,this.playersView, Keys.Q, Keys.D, Keys.SPACE,Keys.F);
+        player = new Fighter(this.player1pos,10, 15, BodyType.DynamicBody, world,0,Direction.RIGHT,"Player"+info.getImgplayer1());
+        p1 = new InputController(this.player,this.playersView, Keys.A, Keys.D, Keys.SPACE,Keys.F);
 
         this.player2pos = new Point(this.platformpos.x + 20,this.platformpos.y + 20);
-        player2 = new Fighter(this.player2pos,10, 15, BodyType.DynamicBody, world,0,false,"Player"+info.getImgplayer2());
+        player2 = new Fighter(this.player2pos,10, 15, BodyType.DynamicBody, world,0,Direction.LEFT,"Player"+info.getImgplayer2());
         p2 = new InputController(player2,this.playersView, Keys.LEFT, Keys.RIGHT, Keys.UP,Keys.M);
 
-        contact = new CollisionHandler(this.playmap);
+        //contact = new CollisionHandler(this.playmap);
 
         game.setScreen(this.playmap);
     }

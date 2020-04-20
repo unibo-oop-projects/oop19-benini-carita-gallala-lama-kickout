@@ -8,6 +8,7 @@ import com.badlogic.gdx.utils.*;
 import com.badlogic.gdx.utils.Timer.*;
 
 import model.Attack;
+import model.Direction;
 import model.Fighter;
 import model.Status;
 import view.stage.FighterView;
@@ -149,10 +150,10 @@ public class InputHandler implements InputProcessor {
 
     private float impulso(int direzione) {
         if (direzione == this.left) {
-            body.setCurrentDirection(false);
+            body.setCurrentDirection(Direction.LEFT);
             return -40;
         }
-        body.setCurrentDirection(true);
+        body.setCurrentDirection(Direction.RIGHT);
         return 40;
     }
 
