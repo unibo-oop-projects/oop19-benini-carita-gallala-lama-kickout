@@ -52,6 +52,7 @@ public class StageStarter {
         //TODO renderla una costastante
         float gravity = (float) -(9.8 * 20);
         world = new World(new Vector2(0,gravity), true);
+        world.setContactFilter(new PlayerCollisionFilter());
         this.trapview = new TrapView();
         this.playersView = new FighterView();
         this.playmap = new StageView(this.world,this.camera, this.playersView,this.trapview,info.getImgmap(), game);
