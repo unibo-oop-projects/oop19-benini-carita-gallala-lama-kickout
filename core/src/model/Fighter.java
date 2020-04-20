@@ -62,8 +62,8 @@ public class Fighter extends Entity {
         }
         setCurrentStatus(Status.HIT);
         Timer.schedule(resetStatusHit, 0.3f + this.damage / 100);
-        float velocity = 100 + damage;
-        this.getBody().setLinearVelocity(direction.x * velocity, direction.y * velocity);
+        float speed = 50 + damage;
+        this.getBody().setLinearVelocity(direction.x * speed, direction.y * speed);
     }
     
     @Override

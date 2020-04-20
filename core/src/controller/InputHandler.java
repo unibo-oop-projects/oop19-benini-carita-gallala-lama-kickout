@@ -150,10 +150,10 @@ public class InputHandler implements InputProcessor {
     private float impulso(int direzione) {
         if (direzione == this.left) {
             body.setCurrentDirection(false);
-            return -40;
+            return -80;
         }
         body.setCurrentDirection(true);
-        return 40;
+        return 80;
     }
 
     private void doMovement() {
@@ -180,7 +180,7 @@ public class InputHandler implements InputProcessor {
         if (!this.atk1.isPresent()) {
             atk1 = Optional.ofNullable(new Attack(this.body, 10, 10, 10, BodyType.DynamicBody));
             manageJoint(this.body.getBody(), atk1.get().getBody());
-            Timer.schedule(destroy, 0.4f);
+            Timer.schedule(destroy, 0.15f);
         }
     }
 }
