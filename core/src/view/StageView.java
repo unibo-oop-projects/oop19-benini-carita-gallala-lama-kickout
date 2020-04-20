@@ -15,8 +15,6 @@ public class StageView implements Screen {
 	private OrthographicCamera camera;
  
 	private SpriteBatch batch;
-	private float elapsedTime;
-	private Texture platformImage;
 	private Texture platformImage2;
 	//ho fatto diviso 5 serve per le proporzioni
 	private static final int PPM = 5;
@@ -26,14 +24,15 @@ public class StageView implements Screen {
 	
 	private FighterView playersView;
 	private TrapView trapview;
-
-	public StageView(World world, OrthographicCamera camera, FighterView playersView, TrapView trapview,Sprite background) {
+	private Game maingame;
+	public StageView(World world, OrthographicCamera camera, FighterView playersView, TrapView trapview,Sprite background,Game game) {
 		this.world = world;
 		this.camera = camera;
 		this.playersView = playersView;
 		this.trapview = trapview;
 		this.batch = new SpriteBatch();
 		this.background = background;
+		this.maingame = game;
 	}
 
 	public void show() {
@@ -45,20 +44,19 @@ public class StageView implements Screen {
 	}
 
 	public void render(float delta) {
-		
 		//this.playersView.update(this.camera, this.batch);
-    	this.elapsedTime += Gdx.graphics.getDeltaTime();
     	world.step(1/60f, 8, 3);
     	Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
     	this.batch.begin();
     	this.drawBackground();
     	this.batch.draw(this.platformImage2, camera.viewportWidth/2-(camera.viewportWidth/4)-20,(camera.viewportHeight/2)-25-38,camera.viewportWidth-20, 70);
     	this.trapview.drawTrap(batch);
-    	this.playersView.drawPlayers(this.batch, this.elapsedTime);
+    	this.playersView.drawPlayers(this.batch);
 		this.batch.end();
 		if(this.playersView.isAnyoneOut(camera)) {
 		    //this.maingame.setScreen(menu);
 		    System.out.println("sei fuori");
+		    this.maingame.setScreen(new EndingScreen(this.maingame));
 		}
     	debugRenderer.render(world, camera.combined); 
 	}

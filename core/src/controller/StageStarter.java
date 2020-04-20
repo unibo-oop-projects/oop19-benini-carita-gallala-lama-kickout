@@ -53,8 +53,8 @@ public class StageStarter {
         float gravity = (float) -(9.8 * 20);
         world = new World(new Vector2(0,gravity), true);
         this.trapview = new TrapView();
-        this.playersView = new FighterView("Player" + info.getImgplayer1(), "nome2");
-        this.playmap = new view.StageView(this.world,this.camera, this.playersView,this.trapview,info.getImgmap());
+        this.playersView = new FighterView();
+        this.playmap = new StageView(this.world,this.camera, this.playersView,this.trapview,info.getImgmap(), game);
 
         //la piattaforma non ha controller quindi non la passo per il momento, dovrai farlo più avanti dato che ti serve sapere le varie informazioni cosi da disegnare l'immagine
         this.platformpos = new Point((int)(camera.viewportWidth / 2),(int)((camera.viewportHeight / 2) - 25));

@@ -5,7 +5,6 @@ import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g2d.*;
 import com.badlogic.gdx.math.*;
 import java.awt.Point;
-
 import model.Fighter;
 import utility.Pair;
 
@@ -15,37 +14,30 @@ public class FighterView {
 
     private InputMultiplexer multiplexer;
     private LinkedList<Pair<Fighter, AnimationManager>> players;
-    private AnimationManager ramzi;
 
-    private float elapsedTime2 = 0;
+    private float elapsedTime;
 
     private static final int PPM = 5;
     
-    public FighterView(String player1, String player2) {
-        System.out.println(player1);
+    public FighterView() {
+
         this.multiplexer = new InputMultiplexer();
         this.players = new LinkedList<>();
-        this.ramzi = new AnimationManager(player1);
+        this.elapsedTime = 0;
         
         Gdx.input.setInputProcessor(multiplexer);
     }
 
-    public void drawPlayers(SpriteBatch batch, float elapsedTime) {
+    public void drawPlayers(SpriteBatch batch) {
         
         for (Pair<Fighter, AnimationManager> player : this.players) {
-            this.elapsedTime2 += Gdx.graphics.getDeltaTime() / 1.5f;
-            /*
-            batch.draw(this.ramzi.getAnimation(player.getCurrentStatus()).getKeyFrame(elapsedTime2,true),
-                    player.getBody().getPosition().x-5, player.getBody().getPosition().y-7,
+            this.elapsedTime += Gdx.graphics.getDeltaTime() / 1.5f;
+
+            batch.draw(player.getY().getAnimation((player.getX()).getCurrentStatus()).getKeyFrame(elapsedTime,true),
+                    player.getX().getBody().getPosition().x-5, player.getX().getBody().getPosition().y-7,
                     5f, 0f,
-                    this.ramzi.getAnimation(player.getCurrentStatus()).getKeyFrame(elapsedTime2,true).getRegionWidth()*0.3f, 
-                    this.ramzi.getAnimation(player.getCurrentStatus()).getKeyFrame(elapsedTime2,true).getRegionHeight()*0.35f,
-                    (player.getCurrentDirection() ? 1 : -1), 1, 0);*/
-            batch.draw(player.getY().getAnimation((player.getX()).getCurrentStatus()).getKeyFrame(elapsedTime2,true),
-                    player.getX().getBody().getPosition().x-5, player.getX().getBody().getPosition().y-10,
-                    5f, 0f,
-                    player.getY().getAnimation((player.getX()).getCurrentStatus()).getKeyFrame(elapsedTime2,true).getRegionWidth()*0.3f,
-                    player.getY().getAnimation((player.getX()).getCurrentStatus()).getKeyFrame(elapsedTime2,true).getRegionHeight()*0.35f,
+                    player.getY().getAnimation((player.getX()).getCurrentStatus()).getKeyFrame(elapsedTime,true).getRegionWidth()*0.3f,
+                    player.getY().getAnimation((player.getX()).getCurrentStatus()).getKeyFrame(elapsedTime,true).getRegionHeight()*0.35f,
                     (player.getX().getCurrentDirection() ? 1 : -1), 1, 0);
         }
         
@@ -53,7 +45,7 @@ public class FighterView {
     }
 
 	public void setElapsedTime2(float elapsedTime2) {
-		this.elapsedTime2 = elapsedTime2;
+		this.elapsedTime = elapsedTime2;
 	}
 
 	public void setListener(InputProcessor listener) {
