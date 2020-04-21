@@ -44,7 +44,7 @@ public class StageView implements Screen {
 	}
 
 	public void render(float delta) {
-		//this.playersView.update(this.camera, this.batch);
+		this.playersView.update(this.camera, this.batch);
     	world.step(1/60f, 8, 3);
     	Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
     	this.batch.begin();
@@ -55,15 +55,16 @@ public class StageView implements Screen {
 		this.batch.end();
 		if(this.playersView.isAnyoneOut(camera)) {
 		    //this.maingame.setScreen(menu);
-		    System.out.println("sei fuori");
+		    //System.out.println("sei fuori");
 		    this.maingame.setScreen(new EndingScreen(this.maingame));
 		}
     	debugRenderer.render(world, camera.combined); 
 	}
 	public void resize(int width, int height) {
     	batch.setProjectionMatrix(camera.combined);	
-    	//se davide sceglie il secondo draw non c'è bisogno della riga sottostante
-    	this.background.setSize(Gdx.graphics.getWidth()/PPM, Gdx.graphics.getWidth()/PPM);
+    	
+    	this.background.setSize(Gdx.graphics.getDisplayMode().width / PPM,
+                Gdx.graphics.getDisplayMode().width / PPM);
     	
     }
 	@Override

@@ -74,16 +74,17 @@ public class FighterView {
     		camera.zoom += 0.02;
     	}
     	
-    	camera.zoom = MathUtils.clamp(camera.zoom, 1f, (Gdx.graphics.getWidth()/PPM)/camera.viewportWidth);
+    	camera.zoom = MathUtils.clamp(camera.zoom, 1f,
+                (Gdx.graphics.getDisplayMode().width / PPM) / camera.viewportWidth);
     	
     	camera.update();
     	batch.setProjectionMatrix(camera.combined);
     }
 	private Point getMaxXY(float effetivewidth,float effetiveheight, OrthographicCamera camera) {
-		float maxw = 0;
-    	float temp = 0;
-    	float temp2 = 0;
-    	float maxh = 0;
+		int maxw = 0;
+    	int temp = 0;
+    	int temp2 = 0;
+    	int maxh = 0;
 		for (Pair<Fighter, AnimationManager> player : players) {
 			temp = Math.max(maxw, this.getEffetivePosition(player.getX().getBody().getPosition(), effetivewidth, effetiveheight,camera).x);
 			temp2 = Math.max(maxh, this.getEffetivePosition(player.getX().getBody().getPosition(), effetivewidth, effetiveheight,camera).y);
@@ -99,8 +100,8 @@ public class FighterView {
 	
 	private Point getEffetivePosition(Vector2 position, float width, float height,OrthographicCamera camera) {
 		Point temp = new Point();
-		temp.x = Math.abs(position.x - ((camera.viewportWidth*(1-camera.zoom))/2)-width);		
-		temp.y = Math.abs(position.y - ((camera.viewportHeight*(1-camera.zoom))/2)-height);
+		temp.x = (int) Math.abs(position.x - ((camera.viewportWidth*(1-camera.zoom))/2)-width);		
+		temp.y = (int) Math.abs(position.y - ((camera.viewportHeight*(1-camera.zoom))/2)-height);
 		
 		return temp;
 	}

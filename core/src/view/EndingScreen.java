@@ -10,8 +10,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 
-import controller.StageStarter;
-import utility.StageData;
 import view.loading.LoadingScreen;
 
 public class EndingScreen implements Screen{
