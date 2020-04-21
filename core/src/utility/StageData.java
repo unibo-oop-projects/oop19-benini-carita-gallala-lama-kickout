@@ -8,6 +8,12 @@ public class StageData {
     private int indexPlayer1;
     private int indexPlayer2;
     private Sprite imgMap;
+    
+    public StageData(int indexPlayer1, int indexPlayer2, Sprite imgMap) {
+    	this.indexPlayer1 = indexPlayer1;
+    	this.indexPlayer2 = indexPlayer2;
+    	this.imgMap = imgMap;
+	}
 
     public String getPlayer1() {
         return this.namePlayer1;

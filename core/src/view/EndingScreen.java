@@ -5,6 +5,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
@@ -20,9 +21,12 @@ public class EndingScreen implements Screen{
     private TextButton exitbutton;
     private Stage stage;
     private Table table;
+    private final String winner;
+    private Label title;
     
-    public EndingScreen(Game maingame) {
+    public EndingScreen(Game maingame, String winner) {
         this.maingame = maingame;
+        this.winner = winner;
     }
     
     @Override
@@ -30,10 +34,13 @@ public class EndingScreen implements Screen{
         this.skin = new Skin(Gdx.files.internal("Skin/comic-ui.json"));
         this.menubutton = new TextButton("MENU",skin);
         this.exitbutton = new TextButton("EXIT",skin);
+        this.title = new Label("THE LOSER IS " + this.winner, skin, "title");
         this.stage = new Stage(new ScreenViewport());
         this.table = new Table();
         this.table.setFillParent(true);
         
+        this.table.add(this.title);
+        this.table.row();
         this.table.add(this.menubutton);
         this.table.row();
         this.table.add(this.exitbutton);

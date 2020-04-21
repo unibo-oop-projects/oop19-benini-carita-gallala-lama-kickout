@@ -54,12 +54,9 @@ public class InputHandler implements InputProcessor {
         if (this.body.getCurrentStatus() != Status.HIT) {
             if (this.movesetManager.exit(keycode) || keycode == this.keyMap.getJump() || !flagAttack) {
                 if (!this.movesetManager.getBuffer().isEmpty()) {
-                    System.out.println("sono qui");
                     this.movesetManager.doMovement();
                 } else {
-                    body.getBody().setLinearVelocity(ZERO_MOVEMENT,
-                                                     body.getBody()
-                                                         .getLinearVelocity().y);
+                    body.getBody().setLinearVelocity(ZERO_MOVEMENT, body.getBody().getLinearVelocity().y);
                     body.setCurrentStatus(Status.IDLE);
                 }
             }

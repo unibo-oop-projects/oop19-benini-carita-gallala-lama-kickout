@@ -53,10 +53,8 @@ public class StageView implements Screen {
     	this.trapview.drawTrap(batch);
     	this.playersView.drawPlayers(this.batch);
 		this.batch.end();
-		if(this.playersView.isAnyoneOut(camera)) {
-		    //this.maingame.setScreen(menu);
-		    //System.out.println("sei fuori");
-		    this.maingame.setScreen(new EndingScreen(this.maingame));
+		if(this.playersView.isAnyoneOut(camera).isPresent()) {
+		    this.maingame.setScreen(new EndingScreen(this.maingame,this.playersView.isAnyoneOut(camera).get().getNamePlayer()));
 		}
     	debugRenderer.render(world, camera.combined); 
 	}

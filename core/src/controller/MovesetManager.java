@@ -2,13 +2,11 @@ package controller;
 
 import java.util.LinkedList;
 import java.util.Optional;
-
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.joints.WeldJointDef;
 import com.badlogic.gdx.utils.Timer;
 import com.badlogic.gdx.utils.Timer.Task;
-
 import model.Attack;
 import model.Direction;
 import model.Fighter;
@@ -31,23 +29,20 @@ public class MovesetManager {
     private static final float ZERO_MOVEMENT = 0;
     private static final float VELOCITY = 40;
 
-    InputHandler inputHandler;
+    private final InputHandler inputHandler;
 
 	public MovesetManager(final InputHandler inputHandler, final Fighter body, final KeyMap keyMap, final FighterView view) {
 		this.body = body;
 		this.keyMap = keyMap;
 		this.view = view;
-		//this.flagAttack = flagAttack;
 		this.inputHandler = inputHandler;
-
-		atk1 = Optional.empty();
-
+		this.atk1 = Optional.empty();
 		this.buffer = new LinkedList<Integer>();
-		destroy = new Task() {
+		
+		this.destroy = new Task() {
 		    @Override
 		    public void run() {
-		    	atk1.get().getBody().getWorld()
-		    		 .destroyBody(atk1.get().getBody());
+		    	atk1.get().getBody().getWorld().destroyBody(atk1.get().getBody());
 		    	atk1 = Optional.empty();
 		        setFlag(false);
 		        keyUp(-1);
@@ -62,7 +57,6 @@ public class MovesetManager {
 	public void setFlag(final boolean set) {
 		this.inputHandler.setFlagAttack(set);
 	}
-	
 	
 	public void jump() {
 		this.body.getBody().setLinearVelocity(this.body.getBody().getLinearVelocity().x,JUMP_HIGH);
@@ -80,45 +74,40 @@ public class MovesetManager {
         this.view.setElapsedTime2(0);
 	}
 
-	 boolean enter(final int keycode) {
-        if (keycode == this.keyMap.getLeft() || keycode == this.keyMap.getRight()) {
+	public boolean enter(final int keycode) {
+		if (keycode == this.keyMap.getLeft() || keycode == this.keyMap.getRight()) {
+			this.buffer.add(keycode);
+			return true;
+		}
+		return false;
+	}
 
-            this.buffer.add(keycode);
-            return true;
-        }
-        return false;
-    }
+	public boolean exit(final int keycode) {
+		if (this.buffer.contains((Integer) keycode)) {
+			this.buffer.remove((Integer) keycode);
+			this.served = -1;
+			return true;
+		}
+		return false;
+	}
 
-	 boolean exit(final int keycode) {
-        if (this.buffer.contains((Integer) keycode)) {
-            this.buffer.remove((Integer) keycode);
-            this.served = -1;
-            return true;
-        }
-        return false;
-    }
+	private float impulse(final int direcyion) {
+		if (direcyion == this.keyMap.getLeft()) {
+			body.setCurrentDirection(Direction.LEFT);
+			return -VELOCITY;
+		}
+		body.setCurrentDirection(Direction.RIGHT);
+		return VELOCITY;
+	}
 
- float impulse(final int direcyion) {
-    if (direcyion == this.keyMap.getLeft()) {
-        body.setCurrentDirection(Direction.LEFT);
-        return -VELOCITY;
-    }
-    body.setCurrentDirection(Direction.RIGHT);
-    return VELOCITY;
-    }
-	 
-	 
-	 
-	 public void doMovement() {
-	    
-        this.next = this.buffer.getFirst();
-        if (this.next != this.served) {
-            System.out.println("ciao sono forse qui");
-            body.getBody().setLinearVelocity(this.impulse(next),body.getBody().getLinearVelocity().y);
-            this.served = this.next;
-            body.setCurrentStatus(Status.WALK);
-        }
-	 }
+	public void doMovement() {
+	    this.next = this.buffer.getFirst();
+	    if (this.next != this.served) {
+	    	body.getBody().setLinearVelocity(this.impulse(next),body.getBody().getLinearVelocity().y);
+	    	this.served = this.next;
+	    	body.setCurrentStatus(Status.WALK);
+	    }
+	}
 
     private void manageJoint(final Body playerBody, final Body attackBody) {
         WeldJointDef def = new WeldJointDef();
@@ -133,8 +122,7 @@ public class MovesetManager {
 
     private void tryAttack() {
         if (!this.atk1.isPresent()) {
-            atk1 = Optional.ofNullable(new Attack(this.body, 10, 10, 10,
-                                                  BodyType.DynamicBody));
+            atk1 = Optional.ofNullable(new Attack(this.body, 10, 10, 10));
             manageJoint(this.body.getBody(), atk1.get().getBody());
             Timer.schedule(destroy, 0.4f);
         }
@@ -143,6 +131,4 @@ public class MovesetManager {
     public LinkedList<Integer> getBuffer() {
         return this.buffer;
     }
-    
-
 }

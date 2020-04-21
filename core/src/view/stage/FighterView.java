@@ -11,6 +11,7 @@ import utility.Pair;
 
 import java.awt.Point;
 import java.util.LinkedList;
+import java.util.Optional;
 
 public class FighterView {
 
@@ -54,7 +55,7 @@ public class FighterView {
     	this.multiplexer.addProcessor(listener);
     }
     public void setBodyPlayer(Fighter body) {
-        this.players.add(new Pair<Fighter, AnimationManager>(body , new AnimationManager(body.getName())));
+        this.players.add(new Pair<Fighter, AnimationManager>(body , new AnimationManager(body.getFolderName())));
     }
     
     public void update(OrthographicCamera camera,SpriteBatch batch) {
@@ -106,13 +107,13 @@ public class FighterView {
 		return temp;
 	}
 	
-	public boolean isAnyoneOut(OrthographicCamera camera) {
+	public Optional<Fighter> isAnyoneOut(OrthographicCamera camera) {
 	    for (Pair<Fighter, AnimationManager> fighter : players) {
             if(fighter.getX().isOut(camera)) {
-                return true;
+                return Optional.ofNullable(fighter.getX());
             }
         }
-	    return false;
+	    return Optional.empty();
 	}
 
 }

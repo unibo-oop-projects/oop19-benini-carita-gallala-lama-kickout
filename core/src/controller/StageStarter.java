@@ -62,24 +62,24 @@ public class StageStarter {
         this.platformpos = new Point((int)(camera.viewportWidth / 2),
                                      (int) ((camera.viewportHeight / 2) - 25));
         platform = new Platform(this.platformpos,camera.viewportWidth / 2 + 30, 12,
-                                BodyType.StaticBody, world, 0f);
+                                BodyType.StaticBody, world);
 
         this.trap = new Trap(new Point(this.platformpos.x, 50), 5, 5,
-                             BodyType.StaticBody, this.world, 0);
+                             BodyType.StaticBody, this.world);
         this.trapcontrol = new TrapController(this.trap, this.trapview);
 
         this.player1pos = new Point(this.platformpos.x, this.platformpos.y + 20);
         player = new Fighter(this.player1pos, 10, 15,
-                             BodyType.DynamicBody, world, 0, Direction.RIGHT,
-                             "Player" + info.getIndexPlayer1());
+                             BodyType.DynamicBody, world, Direction.RIGHT,
+                             "Player" + info.getIndexPlayer1(),info.getPlayer1());
         p1 = new InputController(this.player, this.playersView,
                                  new KeyMap("keyPlayer1"));
 
         this.player2pos = new Point(this.platformpos.x + 20,
                                     this.platformpos.y + 20);
         player2 = new Fighter(this.player2pos, 10, 15,
-                              BodyType.DynamicBody, world, 0, Direction.LEFT,
-                              "Player" + info.getIndexPlayer2());
+                              BodyType.DynamicBody, world, Direction.LEFT,
+                              "Player" + info.getIndexPlayer2(),info.getPlayer2());
         p2 = new InputController(player2, this.playersView,
                                  new KeyMap("keyPlayer2"));
 

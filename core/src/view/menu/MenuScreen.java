@@ -131,20 +131,17 @@ public class MenuScreen implements Screen {
 
     //check if there are two players name
     private boolean isAllSet() {
-        if (this.player1.getPlayertext().isEmpty()
-                || this.player2.getPlayertext().isEmpty()) {
+        if (this.player1.getPlayertext().isEmpty() || this.player2.getPlayertext().isEmpty()) {
             return false;
         }
         return true;
     }
 
     private void changeScreen() {
-        StageData temp = new StageData();
+        StageData temp = new StageData(this.player1.getIndexselected(), this.player2.getIndexselected(),
+        							   this.map.getSelected());
         temp.setNamePlayer1(this.player1.getPlayertext());
         temp.setNamePlayer2(this.player2.getPlayertext());
-        temp.setIndexPlayer1(this.player1.getIndexselected());
-        temp.setIndexPlayer2(this.player2.getIndexselected());
-        temp.setImgMap(this.map.getSelected());
         new StageStarter(this.mainScreen, temp);
     }
 }

@@ -17,15 +17,17 @@ public class Fighter extends Entity {
     private Status currentStatus;
     private float damage;
     private Timer.Task resetStatusHit;
-    private String name;
+    private final String folderName;
+    private final String namePlayer;
+    
 
-    public Fighter(Point point, float width, float height, BodyType type, World world, float friction,final Direction initialDirection,String name) {
-        super(new Vector2(point.x, point.y), width, height, type, world, friction);
+    public Fighter(Point point, float width, float height, BodyType type, World world,final Direction initialDirection,String nameFolder,String namePlayer) {
+        super(new Vector2(point.x, point.y), width, height, type, world);
         this.currentStatus = Status.IDLE;
         this.currentDirection = initialDirection;
         this.getBody().setUserData(this);
-        this.name = name;
-        
+        this.folderName = nameFolder;
+        this.namePlayer = namePlayer;
         resetStatusHit = new Task() {
             @Override
             public void run() {
@@ -77,8 +79,12 @@ public class Fighter extends Entity {
         }
     }
 
-    public String getName() {
-        
-        return this.name;
+    public String getFolderName() {
+        return this.folderName;
     }
+
+	public String getNamePlayer() {
+		return this.namePlayer;
+	}
+    
 }
