@@ -3,38 +3,49 @@ package utility;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 
 public class StageData {
-
-    private String nameplayer1;
-    private String nameplayer2;
-    private int indexplayer1;
-    private int indexplayer2;
-    private Sprite imgmap;
-
-    public StageData(String player1, String player2, int indexplayer1, int indexplayer2, Sprite imgmap) {
-        this.nameplayer1 = player1;
-        this.nameplayer2 = player2;
-        this.indexplayer1 = indexplayer1;
-        this.indexplayer2 = indexplayer2;
-        this.imgmap = imgmap;
-    }
+    private String namePlayer1;
+    private String namePlayer2;
+    private int indexPlayer1;
+    private int indexPlayer2;
+    private Sprite imgMap;
 
     public String getPlayer1() {
-        return this.nameplayer1;
+        return this.namePlayer1;
     }
 
     public String getPlayer2() {
-        return this.nameplayer2;
+        return this.namePlayer2;
     }
 
-    public int getImgplayer1() {
-        return this.indexplayer1;
+    public int getIndexPlayer1() {
+        return this.indexPlayer1;
     }
 
-    public int getImgplayer2() {
-        return this.indexplayer2;
+    public int getIndexPlayer2() {
+        return this.indexPlayer2;
     }
 
-    public Sprite getImgmap() {
-        return this.imgmap;
+    public Sprite getImgMap() {
+        return this.imgMap;
+    }
+
+    public void setNamePlayer1(final String namePlayer1) {
+        this.namePlayer1 = namePlayer1;
+    }
+
+    public void setNamePlayer2(final String namePlayer2) {
+        this.namePlayer2 = namePlayer2;
+    }
+
+    public void setIndexPlayer1(final int indexPlayer1) {
+        this.indexPlayer1 = indexPlayer1;
+    }
+
+    public void setIndexPlayer2(final int indexPlayer2) {
+        this.indexPlayer2 = indexPlayer2;
+    }
+
+    public void setImgMap(final Sprite imgMap) {
+        this.imgMap = imgMap;
     }
 }

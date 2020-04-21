@@ -1,17 +1,23 @@
 package view.menu;
 
-import com.badlogic.gdx.*;
-import com.badlogic.gdx.graphics.*;
+import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.InputMultiplexer;
+import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.scenes.scene2d.*;
-import com.badlogic.gdx.scenes.scene2d.ui.*;
-import com.badlogic.gdx.utils.viewport.*;
-
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Dialog;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import controller.StageStarter;
 import utility.StageData;
 
 public class MenuScreen implements Screen {
-    private final Game mainscreen;
+    private final Game mainScreen;
     private Stage stage;
     private Skin skin;
     private Table table;
@@ -19,54 +25,59 @@ public class MenuScreen implements Screen {
     private PlayerGUI player1;
     private PlayerGUI player2;
     private MapGUI map;
-    private TextButton playbutton;
-    private final float buttondistance = 10;
+    private TextButton playButton;
+    private final float buttonDistance = 10;
 
     private SpriteBatch batch;
 
     private Dialog dialog;
-    private Stage stagedialog;
+    private Stage stageDialog;
 
     private InputMultiplexer inputMultiplexer;
 
-    public MenuScreen(Game mainscreen, PlayerGUI player1, PlayerGUI player2, MapGUI map) {
-        this.mainscreen = mainscreen;
+    public MenuScreen(final Game mainscreen,
+                      final PlayerGUI player1, final PlayerGUI player2,
+                      final MapGUI map) {
+        this.mainScreen = mainscreen;
         this.player1 = player1;
         this.player2 = player2;
         this.map = map;
     }
-    
+
     @Override
     public void show() {
-        inputMultiplexer = new InputMultiplexer();
+        this.inputMultiplexer = new InputMultiplexer();
+        this.batch = new SpriteBatch();
+        this.batch.getProjectionMatrix().setToOrtho2D(0, 0, 640, 480);
+        this.stage = new Stage();
+        this.stageDialog = new Stage(new ScreenViewport());
+        this.skin = new Skin(Gdx.files.internal("Skin/comic-ui.json"));
+        this.table = new Table();
+        this.table.setFillParent(true);
 
-        batch = new SpriteBatch();
-        stage = new Stage();
-        stagedialog = new Stage(new ScreenViewport());
-        skin = new Skin(Gdx.files.internal("Skin/comic-ui.json"));
-        table = new Table();
-        table.setFillParent(true);
+        this.playButton = new TextButton("PLAY NOW!!", skin);
 
-        playbutton = new TextButton("PLAY NOW!!",skin);
-
-        dialog = new Dialog("", skin);
-        dialog.text("Enter name of players!!").setColor(Color.BLACK);
-        dialog.button("OK");
+        this.dialog = new Dialog("", skin);
+        this.dialog.text("Enter name of players!!").setColor(Color.BLACK);
+        this.dialog.button("OK");
         //position of every element in the window
-        table.add(player1.GUI()).prefSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        table.row();
-        table.add(player2.GUI()).prefSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        table.row();
-        table.add(map.GUI()).prefSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        table.row();
-        table.add(playbutton).padBottom(this.buttondistance);
-        stage.addActor(table);
+        this.table.add(this.player1.GUI())
+                         .prefSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        this.table.row();
+        this.table.add(this.player2.GUI())
+                         .prefSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        this.table.row();
+        this.table.add(this.map.GUI())
+                     .prefSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        this.table.row();
+        this.table.add(this.playButton).padBottom(this.buttonDistance);
+        this.stage.addActor(this.table);
 
-        inputMultiplexer.addProcessor(stagedialog);
-        inputMultiplexer.addProcessor(stage);
-        Gdx.input.setInputProcessor(inputMultiplexer);
+        this.inputMultiplexer.addProcessor(stageDialog);
+        this.inputMultiplexer.addProcessor(stage);
+        Gdx.input.setInputProcessor(this.inputMultiplexer);
     }
-    
+
     @Override
     public void render(float delta) {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
@@ -75,55 +86,65 @@ public class MenuScreen implements Screen {
         this.map.getSelected().draw(this.batch);
         this.batch.end();
         //draw all the buttons and text fields
-        stage.act();
-        stage.draw();
+        this.stage.act();
+        this.stage.draw();
         //draw the dialog if it is set the method dialog.show
-        stagedialog.act();
-        stagedialog.draw();
+        this.stageDialog.act();
+        this.stageDialog.draw();
         //check for the change of the screen
-        if (playbutton.isPressed()) {
-            if (isAllSet()) {
-                new StageStarter(this.mainscreen,
-                new StageData(this.player1.getPlayertext(), this.player2.getPlayertext(), this.player1.getIndexselected(), this.player2.getIndexselected(), this.map.getSelected()));
+        if (this.playButton.isPressed()) {
+            if (this.isAllSet()) {
+                this.changeScreen();
             } else {
-                dialog.show(stagedialog);
+                this.dialog.show(this.stageDialog);
             }
         }
     }
-    
+
     @Override
     public void resize(int width, int height) {
-        stage.getViewport().setScreenSize(width, height);
-        stagedialog.getViewport().setScreenSize(width, height);
-        batch.getProjectionMatrix().setToOrtho2D(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        this.stage.getViewport().setScreenSize(width, height);
+        this.stageDialog.getViewport().setScreenSize(width, height);
+        this.batch.getProjectionMatrix().setToOrtho2D(0, 0, width, height);
     }
-    
+
     @Override
     public void pause() {
     }
-    
+
     @Override
     public void resume() {
     }
-    
+
     @Override
     public void hide() {
         this.dispose();
     }
-    
+
     @Override
     public void dispose() {
         this.stage.dispose();
-        this.stagedialog.dispose();
+        this.stageDialog.dispose();
         this.batch.dispose();
         this.skin.dispose();
     }
 
     //check if there are two players name
     private boolean isAllSet() {
-        if (this.player1.getPlayertext().isEmpty() || this.player2.getPlayertext().isEmpty()) {
+        if (this.player1.getPlayertext().isEmpty()
+                || this.player2.getPlayertext().isEmpty()) {
             return false;
         }
         return true;
+    }
+
+    private void changeScreen() {
+        StageData temp = new StageData();
+        temp.setNamePlayer1(this.player1.getPlayertext());
+        temp.setNamePlayer2(this.player2.getPlayertext());
+        temp.setIndexPlayer1(this.player1.getIndexselected());
+        temp.setIndexPlayer2(this.player2.getIndexselected());
+        temp.setImgMap(this.map.getSelected());
+        new StageStarter(this.mainScreen, temp);
     }
 }

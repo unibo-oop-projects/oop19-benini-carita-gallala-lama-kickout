@@ -57,7 +57,7 @@ public class StageStarter {
         this.playersView = new FighterView();
         this.playmap = new StageView(this.world, this.camera,
                                      this.playersView, this.trapview,
-                                     info.getImgmap(), game);
+                                     info.getImgMap(), game);
 
         this.platformpos = new Point((int)(camera.viewportWidth / 2),
                                      (int) ((camera.viewportHeight / 2) - 25));
@@ -71,7 +71,7 @@ public class StageStarter {
         this.player1pos = new Point(this.platformpos.x, this.platformpos.y + 20);
         player = new Fighter(this.player1pos, 10, 15,
                              BodyType.DynamicBody, world, 0, Direction.RIGHT,
-                             "Player" + info.getImgplayer1());
+                             "Player" + info.getIndexPlayer1());
         p1 = new InputController(this.player, this.playersView,
                                  new KeyMap("keyPlayer1"));
 
@@ -79,7 +79,7 @@ public class StageStarter {
                                     this.platformpos.y + 20);
         player2 = new Fighter(this.player2pos, 10, 15,
                               BodyType.DynamicBody, world, 0, Direction.LEFT,
-                              "Player" + info.getImgplayer2());
+                              "Player" + info.getIndexPlayer2());
         p2 = new InputController(player2, this.playersView,
                                  new KeyMap("keyPlayer2"));
 
