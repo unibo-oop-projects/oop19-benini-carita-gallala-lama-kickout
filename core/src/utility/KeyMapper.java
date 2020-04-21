@@ -6,18 +6,28 @@ import java.io.FileReader;
 import java.io.IOException;
 
 import com.badlogic.gdx.Input.Keys;
-
-public class KeyMap {
+/**
+ *	Loads from an asset file the specified controls for the players
+ */
+public class KeyMapper {
 	private int left;
 	private int jump;
     private int right;
     private int attack;
 
-	public KeyMap(final String path) {
+    /**
+     * Sets the controls specified by the file
+     * @param path
+     * 			the name of the asset
+     */
+	public KeyMapper(final String path) {
 		this.keyGetter(path);
-		
 	}
 	
+	/**
+	 * Reads the file and links the given controls to MovesetManager
+	 * @param path
+	 */
 	private void keyGetter(final String path) {
 		BufferedReader reader = null;
     try {
@@ -33,45 +43,30 @@ public class KeyMap {
 			this.right = Keys.valueOf(reader.readLine());
 			this.attack = Keys.valueOf(reader.readLine());
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	}
-
-	private int translator(final String readLine) {
-		final int costDiff = 36;
-		String string = readLine.toLowerCase();
-		
-		//System.out.println(readLine+"->"+Integer.parseInt(string));
-		
-		if (string.length() == 1) {
-			if (string.charAt(0) >= 'A'
-				&& string.charAt(0) <= 'Z') {
-				System.out.println(Integer.parseInt(string) - costDiff);
-				return Integer.parseInt(string) - costDiff;
-			}
-		}else if (string == "LEFT") {
-			return 1;
-		}else if (string == "UP") {
-			return 3;
-		}else if (string == "RIGHT") {
-			return 2;
-		}
-		return 0;
-	}
-
+	/**
+	 * @return the left key
+	 */
 	public int getLeft() {
 		return this.left;
 	}
-
+	/**
+	 * @return the jump key
+	 */
 	public int getJump() {
 		return this.jump;
 	}
-
+	/**
+	 * @return the right key
+	 */
 	public int getRight() {
 		return this.right;
 	}
-
+	/**
+	 * @return the attack key
+	 */
 	public int getAttack() {
 		return this.attack;
 	}

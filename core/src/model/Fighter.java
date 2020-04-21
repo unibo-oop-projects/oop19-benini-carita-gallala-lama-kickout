@@ -36,7 +36,7 @@ public class Fighter extends Entity {
             }
         };
     }
-
+    
     public Status getCurrentStatus() {
         return this.currentStatus;
     }

@@ -11,12 +11,11 @@ import model.Direction;
 import model.Fighter;
 import model.Platform;
 import model.Trap;
-import utility.KeyMap;
+import utility.KeyMapper;
 import utility.StageData;
 import view.StageView;
 import view.stage.FighterView;
 import view.stage.TrapView;
-
 
 public class StageStarter {
     private StageView playmap;
@@ -33,7 +32,7 @@ public class StageStarter {
     private Point player2pos;
     private InputController p2;
 
-    private CollisionHandler contact;
+    //private CollisionHandler contact;
 
     private TrapView trapview;
     private TrapController trapcontrol;
@@ -73,7 +72,7 @@ public class StageStarter {
                              BodyType.DynamicBody, world, Direction.RIGHT,
                              "Player" + info.getIndexPlayer1(),info.getPlayer1());
         p1 = new InputController(this.player, this.playersView,
-                                 new KeyMap("keyPlayer1"));
+                                 new KeyMapper("keyPlayer1"));
 
         this.player2pos = new Point(this.platformpos.x + 20,
                                     this.platformpos.y + 20);
@@ -81,7 +80,7 @@ public class StageStarter {
                               BodyType.DynamicBody, world, Direction.LEFT,
                               "Player" + info.getIndexPlayer2(),info.getPlayer2());
         p2 = new InputController(player2, this.playersView,
-                                 new KeyMap("keyPlayer2"));
+                                 new KeyMapper("keyPlayer2"));
 
         //contact = new CollisionHandler(this.playmap);
 

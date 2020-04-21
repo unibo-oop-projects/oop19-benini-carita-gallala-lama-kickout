@@ -1,4 +1,4 @@
-package controller;
+/*package controller;
 
 import com.badlogic.gdx.physics.box2d.*;
 import com.badlogic.gdx.physics.box2d.BodyDef.*;
@@ -119,3 +119,4 @@ public class CollisionHandler implements ContactListener{
 		}
 	}
 }
+*/
