@@ -1,6 +1,7 @@
-package controller;
+package controller.input;
 
 import com.badlogic.gdx.InputProcessor;
+
 import model.Fighter;
 import model.Status;
 import utility.KeyMapper;

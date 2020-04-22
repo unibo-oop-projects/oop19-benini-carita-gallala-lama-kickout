@@ -1,4 +1,4 @@
-package controller;
+package controller.input;
 
 import model.Fighter;
 import utility.KeyMapper;

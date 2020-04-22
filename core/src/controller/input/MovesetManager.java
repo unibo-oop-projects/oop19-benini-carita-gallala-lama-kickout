@@ -1,4 +1,4 @@
-package controller;
+package controller.input;
 
 import java.util.LinkedList;
 import java.util.Optional;
@@ -6,6 +6,7 @@ import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.joints.WeldJointDef;
 import com.badlogic.gdx.utils.Timer;
 import com.badlogic.gdx.utils.Timer.Task;
+
 import model.Attack;
 import model.Direction;
 import model.Fighter;
