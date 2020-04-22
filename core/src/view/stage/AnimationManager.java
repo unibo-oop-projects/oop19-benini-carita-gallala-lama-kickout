@@ -28,7 +28,7 @@ public class AnimationManager {
     //Questa funzione carica sulla Hashmap tutti gli sprite
     private void mapGenerator() {
         for (Status status: Status.values()) {
-            stageMap.put(status, new AnimationGenerator(this.playerName + "/" + status.getString()).getLoadingbar());
+            stageMap.put(status, new AnimationGenerator(this.playerName + "/" + status.getString()).getAnimation());
         }
     }
 

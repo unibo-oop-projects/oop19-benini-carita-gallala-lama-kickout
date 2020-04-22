@@ -46,6 +46,8 @@ public class StageView implements Screen {
 	}
 
 	public void render(float delta) {
+
+		/*???*/this.playersView.update(this.camera, this.batch);
     	world.step(1/60f, 8, 3);
     	
     	Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
@@ -55,11 +57,10 @@ public class StageView implements Screen {
     	this.trapsView.drawTrap(batch);
     	this.playersView.drawPlayers(this.batch);
 		this.batch.end();
+
 		debugRenderer.render(world, camera.combined); 
-		
-		if(this.playersView.isAnyoneOut(camera)) {
-		    System.out.println("sei fuori");
-		    this.maingame.setScreen(new EndingScreen(this.maingame));
+		if(this.playersView.isAnyoneOut(camera).isPresent()) {
+		    this.maingame.setScreen(new EndingScreen(this.maingame,this.playersView.isAnyoneOut(camera).get().getNamePlayer()));
 		}
 	}
 	
@@ -67,7 +68,8 @@ public class StageView implements Screen {
 	
 	public void resize(int width, int height) {
     	batch.setProjectionMatrix(camera.combined);	
-    	this.background.setSize(Gdx.graphics.getWidth()/PPM, Gdx.graphics.getWidth()/PPM);
+    	this.background.setSize(Gdx.graphics.getDisplayMode().width / PPM,
+                Gdx.graphics.getDisplayMode().width / PPM);
     }
 	@Override
 	public void pause() {

@@ -1,13 +1,8 @@
-package controller;
-
+package  controller;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.*;
-import com.badlogic.gdx.physics.box2d.BodyDef.*;
-
 import model.Attack;
 import model.Fighter;
-import model.Platform;
-import model.Status;
 import model.Trap;
 import view.StageView;
 

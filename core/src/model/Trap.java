@@ -17,7 +17,7 @@ public class Trap extends Entity{
 	private float width;
 	private float height;
 	public Trap(Point point, float width, float height, BodyType type, World world) {
-		super(new Vector2(point.x, point.y), width, height, type, world, 0);
+		super(new Vector2(point.x, point.y), width, height, type, world);
 		this.width = width;
 		this.height = height;
 		this.newFixiture();

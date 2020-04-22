@@ -12,7 +12,8 @@ public class Platform extends Entity {
     private Point point;
 
     public Platform(Point point, float width, float height, BodyType type, World world) {
-        super(new Vector2(point.x, point.y), width, height, type, world, 0);
+
+        super(new Vector2(point.x, point.y), width, height, type, world);
         this.getBody().setUserData(this);
         this.width = width;
         this.height = height;

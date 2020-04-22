@@ -12,15 +12,13 @@ public abstract class Entity {
     private Body body;
     private BodyType type;
     private Vector2 point;
-    private float friction;
 
-    public Entity(Vector2 point, float width, float height, BodyType type,World world,float friction) {
+    public Entity(Vector2 point, float width, float height, BodyType type,World world) {
         //divide by 2 because libgdx multiple for 2 
         this.width = width / 2;
         this.height = height / 2;
         this.type = type;
         this.point = point;
-        this.friction = friction;
         createBox(world);
     }
 
@@ -40,7 +38,7 @@ public abstract class Entity {
         FixtureDef fd = new FixtureDef();
         fd.shape = shape;
         fd.density = 1;
-        fd.friction = this.friction;
+        fd.friction = 0;
         fd.restitution = 0f;
         this.body.createFixture(fd);
         //delete the shape

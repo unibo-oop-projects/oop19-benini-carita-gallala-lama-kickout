@@ -8,10 +8,11 @@ import com.badlogic.gdx.physics.box2d.*;
 import com.badlogic.gdx.physics.box2d.BodyDef.*;
 import java.awt.Point;
 
-
+import model.Direction;
 import model.Fighter;
 import model.Platform;
 import model.Trap;
+import utility.KeyMapper;
 import utility.StageData;
 import view.StageView;
 import view.stage.FighterView;
@@ -46,7 +47,7 @@ public class StageBuilder {
         this.trapview = new TrapView();
         this.playersView = new FighterView();
         this.platformsView = new PlatformsView();
-        this.playmap = new StageView(this.world,this.camera, this.playersView,this.trapview, this.platformsView,info.getImgmap(), game);
+        this.playmap = new StageView(this.world,this.camera, this.playersView,this.trapview, this.platformsView,info.getImgMap(), game);
 
         new CollisionHandler(this.playmap);
     }
@@ -60,10 +61,10 @@ public class StageBuilder {
         addTrap(new Point(platformpos.x, platformpos.y+50), 5, 5);
 
         Point player1pos = new Point(platformpos.x - 50, platformpos.y + 20);
-        addPlayer(player1pos, "Player"+data.getImgplayer1(), true, Keys.Q, Keys.D, Keys.SPACE,Keys.F);
+        addPlayer(player1pos, "Player" + data.getIndexPlayer1(),data.getPlayer1(), Direction.LEFT, new KeyMapper("keyPlayer1"));
         Point player2pos = new Point(platformpos.x + 50,platformpos.y + 20);
-        addPlayer(player2pos, "Player"+data.getImgplayer2(), false, Keys.LEFT, Keys.RIGHT, Keys.UP,Keys.M);
-    	
+        addPlayer(player2pos, "Player" + data.getIndexPlayer2(),data.getPlayer2(), Direction.LEFT, new KeyMapper("keyPlayer2"));
+  
         build();
     }
     
@@ -72,9 +73,9 @@ public class StageBuilder {
 		this.platformsView.add(p, t, drawOffset, imgWidth, imgHeight);
 	}
 
-	public void addPlayer(Point position, String name, boolean direction, int left, int right, int up, int attack) {
-    	Fighter p = new Fighter(position,10,15, this.world, direction, name);
-    	new InputController(p, this.playersView, left, right, up, attack);
+	public void addPlayer(Point position, String folder, String name, Direction direction, KeyMapper keyMap) {
+    	Fighter p = new Fighter(position,10,15, this.world, direction, folder, name);
+    	new InputController(p, this.playersView, keyMap);
     }
     
     public void addTrap(Point position, float width, float height) {

@@ -29,7 +29,7 @@ public class AnimationGenerator {
         }
     }
 
-    public Animation<TextureRegion> getLoadingbar() {
+    public Animation<TextureRegion> getAnimation() {
         return this.loadingbar;
     }
 }
