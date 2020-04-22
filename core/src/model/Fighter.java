@@ -18,8 +18,8 @@ public class Fighter extends Entity {
     private Timer.Task resetStatusHit;
     private String name;
 
-    public Fighter(Point point, float width, float height, BodyType type, World world, float friction,final boolean initialDirection,String name) {
-        super(new Vector2(point.x, point.y), width, height, type, world, friction);
+    public Fighter(Point point, float width, float height, World world,final boolean initialDirection,String name) {
+        super(new Vector2(point.x, point.y), width, height, BodyType.DynamicBody, world,0);
         this.currentStatus = Status.IDLE;
         this.currentDirection = initialDirection;
         this.getBody().setUserData(this);

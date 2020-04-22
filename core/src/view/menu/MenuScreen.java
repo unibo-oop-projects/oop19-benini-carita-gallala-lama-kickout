@@ -8,6 +8,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.utils.viewport.*;
 
 import controller.StageStarter;
+import controller.StageBuilder;
 import utility.StageData;
 
 public class MenuScreen implements Screen {
@@ -83,8 +84,10 @@ public class MenuScreen implements Screen {
         //check for the change of the screen
         if (playbutton.isPressed()) {
             if (isAllSet()) {
-                new StageStarter(this.mainscreen,
-                new StageData(this.player1.getPlayertext(), this.player2.getPlayertext(), this.player1.getIndexselected(), this.player2.getIndexselected(), this.map.getSelected()));
+                new StageBuilder(
+                		this.mainscreen,
+                		new StageData(this.player1.getPlayertext(), this.player2.getPlayertext(), this.player1.getIndexselected(), this.player2.getIndexselected(), this.map.getSelected())
+                		).buildBasic();
             } else {
                 dialog.show(stagedialog);
             }

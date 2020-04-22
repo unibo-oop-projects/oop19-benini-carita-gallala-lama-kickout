@@ -51,6 +51,7 @@ public class FighterView {
 	public void setListener(InputProcessor listener) {
     	this.multiplexer.addProcessor(listener);
     }
+	
     public void setBodyPlayer(Fighter body) {
         this.players.add(new Pair<Fighter, AnimationManager>(body , new AnimationManager(body.getName())));
     }
