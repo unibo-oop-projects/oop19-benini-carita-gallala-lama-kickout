@@ -2,7 +2,7 @@ package startgame;
 
 import com.badlogic.gdx.*;
 
-import view.loading.LoadingScreen;
+import menu.view.LoadingScreen;
 
 public class MainGame extends Game {
 
