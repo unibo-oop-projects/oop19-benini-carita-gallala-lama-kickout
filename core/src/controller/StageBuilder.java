@@ -26,7 +26,7 @@ public class StageBuilder {
     private TrapView trapview;
     
     private World world;
-    private OrthographicCamera camera;
+    private OrthographicCamera camera = new OrthographicCamera();
 
     private static final int PPM = 5;
     
@@ -37,8 +37,6 @@ public class StageBuilder {
     public StageBuilder(Game game, StageData info) {
     	this.game = game;
     	this.data = info;
-    	
-        camera = new OrthographicCamera();
         camera.setToOrtho(false, Gdx.graphics.getWidth() / PPM, Gdx.graphics.getHeight() / PPM);
         
         float gravity = (float) -(9.8 * 20);
@@ -54,11 +52,11 @@ public class StageBuilder {
     }
     
     public void buildBasic() {
-    	Point platformpos = new Point((int)(camera.viewportWidth / 2),(int)((camera.viewportHeight / 2) - 25));
+    	Point platformpos = new Point((int)(camera.viewportWidth / 2),(int)(camera.viewportHeight / 2 - 10));
 
         addPlatform(new Point(platformpos.x - 50, platformpos.y), 50, 10, new Texture("1200px-SSBU-Battlefield.png"), 60, 40, new Vector2());
         addPlatform(new Point(platformpos.x + 50, platformpos.y), 50, 10, new Texture("1200px-SSBU-Battlefield.png"), 60, 40, new Vector2());
-        addPlatform(new Point(platformpos.x, platformpos.y - 20), 50, 10, new Texture("1200px-SSBU-Battlefield.png"), 60, 40, new Vector2());
+        addPlatform(new Point(platformpos.x, platformpos.y - 30), 50, 10, new Texture("1200px-SSBU-Battlefield.png"), 60, 40, new Vector2());
         addTrap(new Point(platformpos.x, platformpos.y+50), 5, 5);
 
         Point player1pos = new Point(platformpos.x - 50, platformpos.y + 20);
