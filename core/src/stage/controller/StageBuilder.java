@@ -33,6 +33,7 @@ public class StageBuilder {
     private OrthographicCamera camera = new OrthographicCamera();
 
     private static final int PPM = 5;
+    private static final Vector2 GRAVITY = new Vector2( 0, -9.8f * 20);
     
     private final StageData data;
     private final Game game;
@@ -43,8 +44,7 @@ public class StageBuilder {
     	this.data = info;
         camera.setToOrtho(false, Gdx.graphics.getWidth() / PPM, Gdx.graphics.getHeight() / PPM);
         
-        float gravity = (float) -(9.8 * 20);
-        world = new World(new Vector2(0,gravity), true);
+        world = new World(GRAVITY, true);
         world.setContactFilter(new PlayerCollisionFilter());
         this.playmap = new StageView(this.world,this.camera, this.playersView,this.trapview, this.platformsView, info.getImgMap(), game);
 
