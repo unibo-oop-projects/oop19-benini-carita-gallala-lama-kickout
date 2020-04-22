@@ -1,24 +1,33 @@
 package controller.menu;
 
 import com.badlogic.gdx.Game;
-
 import model.menu.Assets;
 import view.menu.MapGUI;
 import view.menu.MenuScreen;
 import view.menu.PlayerGUI;
-
+/**
+ * Starts the menu instantiating the elements that will be used, as the main game, the GUI of the player etc.
+ */
 public class MenuStarter {
 
     private final Game mainScreen;
     private PlayerGUI player1;
-    private ImageSelector managerPl1;
+    @SuppressWarnings("unused")
+	private ImageSelector managerPl1;
     private Assets playersAssets;
     private PlayerGUI player2;
-    private ImageSelector managerPl2;
+    @SuppressWarnings("unused")
+	private ImageSelector managerPl2;
     private MapGUI map;
-    private ImageSelector managermap;
+    @SuppressWarnings("unused")
+	private ImageSelector managermap;
     private Assets mapassets;
 
+    /**
+     * Links all the given arguments and starts the menu screen
+     * @param mainScreen
+     * 			The game for which the screen will be changed
+     */
     public MenuStarter(final Game mainScreen) {
         this.mainScreen = mainScreen;
         this.playersAssets = new Assets("PlayerImage");

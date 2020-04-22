@@ -1,77 +1,117 @@
 package view.menu;
 
-import com.badlogic.gdx.*;
-import com.badlogic.gdx.graphics.*;
-import com.badlogic.gdx.graphics.g2d.*;
-import com.badlogic.gdx.scenes.scene2d.ui.*;
-import com.badlogic.gdx.scenes.scene2d.utils.*;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 
+/**
+ * Implements GenericGUI adding the characteristics needed for the background
+ */
 public class MapGUI implements GenericGUI {
-    private Label playername;
-    private Image charactersimage;
-    private ImageButton arrowimagesx;
-    private ImageButton arrowimagedx; 
-    private final float arrowsize = 75;
+    private Label mapName;
+    private Image mapImage;
+    private ImageButton arrowImageSx;
+    private ImageButton arrowImageDx;
+    private final float arrowSize = 75;
 
     private Skin skin;
 
     private Table table;
-    private Table tableplayers;
-    private final float tableplayerswidth = 150;
-    private final float tableplayersheigth = 75;
-	private Sprite selected;
-
+    private Table tableMap;
+    private final float tableMapWidth = 150;
+    private final float tableMapHeigth = 75;
+    private Sprite selected;
+	/**
+	 * Creates the GUI used to choose the background, it also creates two buttons to switch between images
+	 */
     public MapGUI() {
-        table = new Table();
-        tableplayers = new Table();
-        skin = new Skin(Gdx.files.internal("Skin/comic-ui.json"));
+        this.table = new Table();
+        this.tableMap = new Table();
+        this.skin = new Skin(Gdx.files.internal("Skin/comic-ui.json"));
 
-        playername = new Label("MAPPA", skin, "title");
-        playername.setSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        this.mapName = new Label("MAPPA", skin, "title");
+        this.mapName.setSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
-        arrowimagesx = new ImageButton(new TextureRegionDrawable(new Texture("Untitled-3.png")));
-        arrowimagedx = new ImageButton(new TextureRegionDrawable(new Texture("Untitled-2.png")));
+        this.arrowImageSx = new ImageButton(new TextureRegionDrawable(new Texture("Untitled-3.png")));
+        this.arrowImageDx = new ImageButton(new TextureRegionDrawable(new Texture("Untitled-2.png")));
     }
 
+    /**
+     * @return the background selected by the player
+     */
     public Sprite getSelected() {
         this.selected.setSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         return this.selected;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public Table GUI() {
-        charactersimage = new Image(this.getSelected());
-        tableplayers.add(charactersimage);
-        tableplayers.add();
-        table.add(playername);
-        table.add().expandX();
-        table.add(arrowimagesx).size(this.arrowsize);
-        table.add(tableplayers).size(this.tableplayerswidth, this.tableplayersheigth);
-        table.add(arrowimagedx).size(this.arrowsize);
+        this.mapImage = new Image(this.selected);
+        this.tableMap.add(this.mapImage);
+        this.tableMap.add();
+        this.table.add(this.mapName);
+        this.table.add().expandX();
+        this.table.add(this.arrowImageSx).size(this.arrowSize);
+        this.table.add(this.tableMap).size(this.tableMapWidth, this.tableMapHeigth);
+        this.table.add(this.arrowImageDx).size(this.arrowSize);
 
         return table;
     }
 
-    public Table getTableplayers() {
-        return this.tableplayers;
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Table getTable() {
+        return this.tableMap;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public ImageButton getArrowimagesx() {
-        return this.arrowimagesx;
+        return this.arrowImageSx;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public ImageButton getArrowimagedx() {
-        return this.arrowimagedx;
-    }
-    
-    public void setListener(ClickListener listener) {
-        arrowimagesx.addListener(listener);
-        arrowimagedx.addListener(listener);
+        return this.arrowImageDx;
     }
 
-    public void setSelected(Sprite selected) {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setListener(final ClickListener listener) {
+        this.arrowImageSx.addListener(listener);
+        this.arrowImageDx.addListener(listener);
+    }
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setSelected(final Sprite selected) {
         this.selected = selected;
     }
-    
-    public void setIndexselected(int indexselected) {
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setIndexselected(final int indexselected) {
     }
 }

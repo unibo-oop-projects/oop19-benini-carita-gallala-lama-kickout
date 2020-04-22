@@ -2,9 +2,16 @@ package model;
 
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.*;
-import com.badlogic.gdx.physics.box2d.BodyDef.*;
-
+import com.badlogic.gdx.physics.box2d.Body;
+import com.badlogic.gdx.physics.box2d.BodyDef;
+import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
+import com.badlogic.gdx.physics.box2d.FixtureDef;
+import com.badlogic.gdx.physics.box2d.PolygonShape;
+import com.badlogic.gdx.physics.box2d.World;
+/**
+ * A generic entity abstract class that contains physics and logic-related data needed by multiple classes
+ *
+ */
 public abstract class Entity {
 
     private float width;
@@ -12,45 +19,65 @@ public abstract class Entity {
     private Body body;
     private BodyType type;
     private Vector2 point;
-
-    public Entity(Vector2 point, float width, float height, BodyType type,World world) {
-        //divide by 2 because libgdx multiple for 2 
+    /**
+    *
+    * @param point
+    *               The entity's starting position
+    * @param width
+    *               The entity's width
+    * @param height
+    *               The entity's height
+    * @param type
+    *               The entity's BodyType, which manages his physics connotations
+    * @param world
+    *               The world in which to place the entity
+    */
+    public Entity(final Vector2 point, final float width, final float height, final BodyType type, final World world) {
+        //divide by 2 because libgdx multiplies for 2
         this.width = width / 2;
         this.height = height / 2;
         this.type = type;
         this.point = point;
-        createBox(world);
+        this.createBox(world);
     }
 
-    private void createBox(World world) {
-        //set information of the body
+    /**
+     * Method used to create a box
+     *
+     * @param world
+     *              The world in which the box is created
+     *
+     */
+    private void createBox(final World world) {
         BodyDef inf = new BodyDef();
         inf.type = this.type;
         inf.position.set(this.point.x, this.point.y);
         inf.fixedRotation = true;
         inf.bullet = true;
-        //create the effective body 
         this.body = world.createBody(inf);
-        //create a shape 
-        PolygonShape shape = new PolygonShape(); 
+        PolygonShape shape = new PolygonShape();
         shape.setAsBox(this.width, this.height);
-        //add the shape to body
         FixtureDef fd = new FixtureDef();
         fd.shape = shape;
         fd.density = 1;
         fd.friction = 0;
         fd.restitution = 0f;
         this.body.createFixture(fd);
-        //delete the shape
         shape.dispose();
     }
 
-    //la uso quando devo attaccare l'immagine al corpo
+    /**
+     * @return the body of the entity
+     *
+     */
     public Body getBody() {
         return this.body;
     }
-    
-    public boolean isOut(OrthographicCamera camera) {
+    /**
+     * @param camera
+     * @return whether or not the entity is out of the given camera
+     */
+    public boolean isOut(final OrthographicCamera camera) {
         return false;
     }
 }

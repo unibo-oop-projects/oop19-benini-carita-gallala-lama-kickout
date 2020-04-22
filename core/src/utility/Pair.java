@@ -1,23 +1,43 @@
 package utility;
-
+/**
+ * Used to pair two correlated classes
+ *
+ * @param <X>
+ * @param <Y>
+ */
 public class Pair<X, Y> {
     private final X x;
     private final Y y;
-    
+
+    /**
+     * Links to Objects
+     * @param x
+     * 		First Object
+     * @param y
+     * 		Second Object
+     */
     public Pair(X x, Y y) {
         super();
         this.x = x;
         this.y = y;
     }
 
+    /**
+     * @return the first Object
+     */
     public X getX() {
         return x;
     }
-
+    /**
+     * @return the second Object
+     */
     public Y getY() {
         return y;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public int hashCode() {
         final int prime = 31;
@@ -27,6 +47,9 @@ public class Pair<X, Y> {
         return result;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @SuppressWarnings("rawtypes")
     @Override
     public boolean equals(Object obj) {
@@ -50,6 +73,9 @@ public class Pair<X, Y> {
         return true;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String toString() {
         return "Pair [x=" + x + ", y=" + y + "]";

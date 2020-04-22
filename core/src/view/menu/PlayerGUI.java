@@ -1,96 +1,143 @@
 package view.menu;
 
-import com.badlogic.gdx.*;
-import com.badlogic.gdx.graphics.*;
-import com.badlogic.gdx.graphics.g2d.Sprite;
-import com.badlogic.gdx.scenes.scene2d.ui.*;
-import com.badlogic.gdx.scenes.scene2d.utils.*;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextField;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+
+/**
+ * Implements GenericGUI adding the characteristics needed for the Players
+ */
 public class PlayerGUI implements GenericGUI {
 
-    private Label playername;
+    private Label playerName;
     private Label character;
-    private final float distancecharacter = 10;
-    private TextField playertext;
-    private Image charactersimage;
-    private ImageButton arrowimagesx;
-    private ImageButton arrowimagedx; 
-    private final float arrowsize = 75;
+    private final float distanceCharacter = 10;
+    private TextField playerText;
+    private Image charactersImage;
+    private ImageButton arrowImageSx;
+    private ImageButton arrowImageDx;
+    private final float arrowSize = 75;
 
     private Sprite selected;
 
     private Skin skin;
 
     private Table table;
-    private Table tableplayers;
-    private final float tableplayerswidth = 150;
-    private final float tableplayersheigth = 75;
+    private Table tablePlayers;
+    private final float tablePlayersWidth = 150;
+    private final float tablePlayersHeigth = 75;
 
-    private int indexselected;
+    private int indexSelected;
 
+    /**
+     * Instantiates the elements (2x ImageButton TextField etc.) that will create the architecture of the GUI
+     */
     public PlayerGUI() {
-        table = new Table();
-        tableplayers = new Table();
-        skin = new Skin(Gdx.files.internal("Skin/comic-ui.json"));
-        playername = new Label("Inserisci nome:", skin);
-        character = new Label("Scegli personaggio", skin);
-        playertext = new TextField("", skin);
+        this.table = new Table();
+        this.tablePlayers = new Table();
+        this.skin = new Skin(Gdx.files.internal("Skin/comic-ui.json"));
+        this.playerName = new Label("Inserisci nome:", skin);
+        this.character = new Label("Scegli personaggio", skin);
+        this.playerText = new TextField("", skin);
 
-        arrowimagesx = new ImageButton(new TextureRegionDrawable(new Texture("Untitled-3.png")));
-        arrowimagedx = new ImageButton(new TextureRegionDrawable(new Texture("Untitled-2.png")));
+        this.arrowImageSx = new ImageButton(new TextureRegionDrawable(new Texture("Untitled-3.png")));
+        this.arrowImageDx = new ImageButton(new TextureRegionDrawable(new Texture("Untitled-2.png")));
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public Table GUI() {
-        charactersimage = new Image(this.getSelected());
-        tableplayers.add(charactersimage);
-        table.add(playername);
-        table.add();
-        table.add();
-        table.add(character).padBottom(this.distancecharacter);
-        table.row();
-        table.add(playertext);
-        table.add().expandX();
-        table.add(arrowimagesx).size(this.arrowsize);
-        table.add(tableplayers).size(this.tableplayerswidth, this.tableplayersheigth);
-        table.add(arrowimagedx).size(this.arrowsize);
+        this.charactersImage = new Image(this.selected);
+        this.tablePlayers.add(this.charactersImage);
+        this.table.add(this.playerName);
+        this.table.add();
+        this.table.add();
+        this.table.add(this.character).padBottom(this.distanceCharacter);
+        this.table.row();
+        this.table.add(this.playerText);
+        this.table.add().expandX();
+        this.table.add(this.arrowImageSx).size(this.arrowSize);
+        this.table.add(this.tablePlayers).size(this.tablePlayersWidth, this.tablePlayersHeigth);
+        this.table.add(this.arrowImageDx).size(this.arrowSize);
 
         return table;
     }
 
-    public Table getTableplayers() {
-        return this.tableplayers;
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Table getTable() {
+        return this.tablePlayers;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public ImageButton getArrowimagedx() {
-        return this.arrowimagedx;
+        return this.arrowImageDx;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public ImageButton getArrowimagesx() {
-        return this.arrowimagesx;
+        return this.arrowImageSx;
     }
 
+    /**
+     * @return the selected Sprite
+     */
     public Sprite getSelected() {
         return this.selected;
     }
 
+    /**
+     * @return the Player's name
+     */
     public String getPlayertext() {
-        return this.playertext.getText();
+        return this.playerText.getText();
     }
 
-    public void setListener(ClickListener listener) {
-        arrowimagesx.addListener(listener);
-        arrowimagedx.addListener(listener);
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setListener(final ClickListener listener) {
+        arrowImageSx.addListener(listener);
+        arrowImageDx.addListener(listener);
     }
-
-    public void setSelected(Sprite selected) {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setSelected(final Sprite selected) {
         this.selected = selected;
     }
-
+    /**
+     * @return the selected image
+     */
     public int getIndexselected() {
-        return this.indexselected;
+        return this.indexSelected;
     }
-
-    public void setIndexselected(int indexselected) {
-        this.indexselected = indexselected;
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setIndexselected(final int indexselected) {
+        this.indexSelected = indexselected;
     }
 }

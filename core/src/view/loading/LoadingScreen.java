@@ -12,10 +12,11 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import java.awt.Point;
-
 import controller.menu.MenuStarter;
 import utility.AnimationGenerator;
-
+/**
+ * Creates a screen that allows for transitions between EndingScreen and MenuScreen and at when the application is started
+ */
 public class LoadingScreen implements Screen {
 
     private SpriteBatch batch;
@@ -31,12 +32,19 @@ public class LoadingScreen implements Screen {
     private final Point animationposition;
     private static final int WIDTH = 640;
     private static final int HEIGHT = 480;
-
-    public LoadingScreen(final Game mainscreen) {
-        this.mainScreen = mainscreen;
+	/**
+	 * Changes the screen using the given argument of type Game
+	 * @param mainScreen
+	 * 			The game for which the screen will be changed
+	 */
+    public LoadingScreen(final Game mainScreen) {
+        this.mainScreen = mainScreen;
         this.animationposition = new Point(WIDTH / 5, 0);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void show() {
         Gdx.graphics.setWindowedMode(WIDTH, HEIGHT);
@@ -54,7 +62,9 @@ public class LoadingScreen implements Screen {
         this.table.add(title).center();
         this.stage.addActor(table);
     }
-
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void render(float delta) {
 
@@ -73,11 +83,15 @@ public class LoadingScreen implements Screen {
             new MenuStarter(this.mainScreen);
         }
     }
-
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void resize(int width, int height) {
     }
-
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void dispose() {
         this.batch.dispose();
@@ -91,16 +105,16 @@ public class LoadingScreen implements Screen {
     @Override
     public void resume() {
     }
-
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void hide() {
         this.dispose();
     }
 
-    //check if the animation of loading bar is finished
     private boolean isTimeToMenusScreen() {
-        if (this.animationBars.getAnimation()
-                              .isAnimationFinished(this.elapsedTime)) {
+        if (this.animationBars.getAnimation().isAnimationFinished(this.elapsedTime)) {
             return true;
         }
         return false;

@@ -4,32 +4,39 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import java.io.File;
-
-
+/**
+ * Used to create an animation starting from the assets folder using the images given
+ */
 public class AnimationGenerator {
 
-    private Animation<TextureRegion> loadingbar;
-    private TextureRegion[] loadingbarframes;
-    private int folderlength;
-    private String animationfolder;
-
-    public AnimationGenerator(String animationfolder) {
-        this.animationfolder = animationfolder;
-        //all the images are always stored in the folder assets
-        this.folderlength = new File("../core/assets/" + this.animationfolder).list().length;
-        this.loadingbarframes = new TextureRegion[folderlength];
+    private Animation<TextureRegion> loadingBar;
+    private TextureRegion[] loadingBarFrames;
+    private int folderLength;
+    private final String animationFolder;
+    private static final float ELAPSED_TIME = 1 / 10f;
+    /**
+     * 
+     * @param animationFolder
+     *                  The folder in which the Sprites are contained
+     */
+    public AnimationGenerator(final String animationFolder) {
+        this.animationFolder = animationFolder;
+        this.folderLength = new File("../core/assets/" + this.animationFolder).list().length;
+        this.loadingBarFrames = new TextureRegion[this.folderLength];
         this.loadFramesOfLoadingbars();
-        this.loadingbar = new Animation<>(1 / 10f, loadingbarframes);
+        this.loadingBar = new Animation<>(ELAPSED_TIME, loadingBarFrames);
     }
 
     private void loadFramesOfLoadingbars() {
-        //load all the images from the folder 
-        for (int i = 0; i < this.folderlength; i++) {
-            this.loadingbarframes[i] = new TextureRegion(new Texture(this.animationfolder + "/" + i + ".png"));
+        for (int i = 0; i < this.folderLength; i++) {
+            this.loadingBarFrames[i] = new TextureRegion(new Texture(this.animationFolder + "/" + i + ".png"));
         }
     }
 
+    /**
+     * @return the animation created
+     */
     public Animation<TextureRegion> getAnimation() {
-        return this.loadingbar;
+        return this.loadingBar;
     }
 }
