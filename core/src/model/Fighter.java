@@ -104,7 +104,7 @@ public class Fighter extends Entity {
         }
         this.currentStatus = Status.HIT;
         Timer.schedule(resetStatusHit, this.damage);
-        this.getBody().setLinearVelocity(getCurrentDirection().equals(Direction.LEFT) ? 25 + damage : - (25 + damage), 60f);
+        this.getBody().setLinearVelocity(direction.equals(Direction.RIGHT) ? 25 + damage : - (25 + damage), 60f);
     }
 
     /**

@@ -46,7 +46,6 @@ public abstract class Entity {
      *
      * @param world
      *              The world in which the box is created
-     *
      */
     private void createBox(final World world) {
         BodyDef inf = new BodyDef();
