@@ -5,10 +5,11 @@ import java.util.Optional;
 import com.badlogic.gdx.utils.Timer;
 import com.badlogic.gdx.utils.Timer.Task;
 
-import stage.model.Attack;
-import stage.model.Direction;
+import stage.model.DirectionalAttack;
 import stage.model.Fighter;
-import stage.model.Status;
+import stage.model.Fighter.Direction;
+import stage.model.Attack;
+import stage.model.Fighter.Status;
 import stage.view.FighterView;
 import utility.KeyMapper;
 
@@ -147,7 +148,7 @@ public class MovesetManager {
 
     private void tryAttack() {
         if (!this.atk1.isPresent()) {
-            atk1 = Optional.ofNullable(new Attack(this.body, 10, 10, 10));
+            atk1 = Optional.ofNullable((Attack) new DirectionalAttack(this.body, 10, 10, 10));
             Timer.schedule(destroy, 0.15f);
         }
     }

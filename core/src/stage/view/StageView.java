@@ -6,11 +6,12 @@ import com.badlogic.gdx.graphics.g2d.*;
 import com.badlogic.gdx.physics.box2d.*;
 
 import menu.view.EndingScreen;
+import stage.controller.StageController;
+import stage.model.Fighter;
+import stage.model.StageBounds;
 
 public class StageView implements Screen {
-	
-	private World world;
-	private Box2DDebugRenderer debugRenderer;
+
 	private OrthographicCamera camera;
  
 	private SpriteBatch batch;
@@ -19,25 +20,24 @@ public class StageView implements Screen {
 	//deve essere cambiato assolutamente, forse metto una matrice oppure la metto nel model 
 	
 	private Sprite background;
-	
+
+	private PlatformsView platformsView;
 	private FighterView playersView;
 	private TrapView trapsView;
 	private Game maingame;
-	private PlatformsView platformsView;
-	
-	private StageBounds worldBounds;
 
-	public StageView(World world, OrthographicCamera camera, FighterView playersView, TrapView trapsView,PlatformsView platformsView, Sprite background,Game game) {
-		this.world = world;
+	private StageController controller;
+
+	public StageView(OrthographicCamera camera, Sprite background,Game game) {
 		this.camera = camera;
-		this.playersView = playersView;
-		this.trapsView = trapsView;
-		this.platformsView = platformsView;
+		this.playersView = new FighterView();
+		this.trapsView = new TrapView();
+		this.platformsView = new PlatformsView();
 		
 		this.batch = new SpriteBatch();
 		this.background = background;
 		this.maingame = game;
-		this.debugRenderer = new Box2DDebugRenderer();
+		new Box2DDebugRenderer();
 	}
 
 	public void show() {
@@ -46,30 +46,25 @@ public class StageView implements Screen {
 
 	public void render(float delta) {
 
-		/*???*/this.playersView.update(this.camera, this.batch);
-    	world.step(1/60f, 8, 3);
+		controller.update();
+		this.playersView.update(this.camera, this.batch);
     	
     	Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
     	this.batch.begin();
     	this.drawBackground();
     	this.platformsView.drawPlatforms(batch);
     	this.trapsView.drawTrap(batch);
-    	this.playersView.drawPlayers(this.batch);
+    	this.playersView.drawPlayers(batch);
 		this.batch.end();
-
-		debugRenderer.render(world, camera.combined); 
-		if(this.playersView.isAnyoneOut(worldBounds).isPresent()) {
-		    this.maingame.setScreen(new EndingScreen(this.maingame,this.playersView.isAnyoneOut(worldBounds).get().getNamePlayer()));
-		}
+		controller.debug(camera.combined);
 	}
-	
-	
 	
 	public void resize(int width, int height) {
     	batch.setProjectionMatrix(camera.combined);	
     	this.background.setSize(Gdx.graphics.getDisplayMode().width / PPM,
                 Gdx.graphics.getDisplayMode().width / PPM);
     }
+	
 	@Override
 	public void pause() {
 	}
@@ -83,33 +78,29 @@ public class StageView implements Screen {
     public void dispose() {
     }
     
-    public void setContactListener(ContactListener listener) {
-    	this.world.setContactListener(listener);
+    public void setController(StageController controller) {
+    	this.controller = controller;
     }
+    
+    public void setEndingScreen(Fighter loser) {
+    	this.maingame.setScreen(new EndingScreen(this.maingame,loser.getNamePlayer()));
+    }
+    
+	public PlatformsView getPlatformsView() {
+		return platformsView;
+	}
+
+	public FighterView getPlayersView() {
+		return playersView;
+	}
+
+	public TrapView getTrapsView() {
+		return trapsView;
+	}
+
     private void drawBackground() {
     	this.background.setCenter(camera.viewportWidth/2, camera.viewportHeight/2);
     	this.background.draw(batch);
     }
-    
-    public StageBounds getStageBounds() {
-		return worldBounds;
-	}
-
-	public void setStageBounds(StageBounds worldBounds) {
-		this.worldBounds = worldBounds;
-	}
-
-	public static class StageBounds{
-    	public int x1;
-    	public int x2;
-    	public int y1;
-    	public int y2;
-    	
-    	public StageBounds(int x1, int y1, int x2, int y2) {
-    		this.x1 = x1;
-    		this.x2 = x2;
-    		this.y1 = y1;
-    		this.y2 = y2;
-    	}
-    }
+ 
 }

@@ -3,7 +3,7 @@ package stage.controller;
 import com.badlogic.gdx.InputProcessor;
 
 import stage.model.Fighter;
-import stage.model.Status;
+import stage.model.Fighter.Status;
 import stage.view.FighterView;
 import utility.KeyMapper;
 

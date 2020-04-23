@@ -7,8 +7,8 @@ public class TrapController {
     private Trap trapmodel;
     private TrapView view;
 
-    public TrapController(Trap trapmodel,TrapView view) {
-        this.trapmodel = trapmodel;
+    public TrapController(Trap model,TrapView view) {
+        this.trapmodel = model;
         this.view = view;
         this.view.setModel(this.trapmodel);
     }

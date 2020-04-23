@@ -1,5 +1,7 @@
 package stage.controller;
 
+import java.lang.ModuleLayer.Controller;
+
 import com.badlogic.gdx.*;
 import com.badlogic.gdx.Input.*;
 import com.badlogic.gdx.graphics.*;
@@ -7,86 +9,82 @@ import com.badlogic.gdx.math.*;
 import com.badlogic.gdx.physics.box2d.*;
 import com.badlogic.gdx.physics.box2d.BodyDef.*;
 
-import stage.model.Direction;
-import stage.model.Fighter;
-import stage.model.Platform;
-import stage.model.Trap;
+import menu.model.StageData;
+import stage.model.Fighter.Direction;
+import stage.model.BaseEntity;
+import stage.model.BaseFighter;
+import stage.model.BaseTrap;
 import stage.view.FighterView;
 import stage.view.PlatformsView;
 import stage.view.StageView;
 import stage.view.TrapView;
-import stage.view.StageView.StageBounds;
-
-import java.awt.Point;
+import stage.model.StageBounds;
 
 import utility.KeyMapper;
-import utility.StageData;
 
 public class StageBuilder {
     
     private StageView playmap;
-    private PlatformsView platformsView = new PlatformsView();
-    private FighterView playersView = new FighterView();
-    private TrapView trapview = new TrapView();
+
     
-    private World world;
     private OrthographicCamera camera = new OrthographicCamera();
 
     private static final int PPM = 5;
-    private static final Vector2 GRAVITY = new Vector2( 0, -9.8f * 20);
+    
     
     private final StageData data;
     private final Game game;
+	private StageController playContr;
 
 
     public StageBuilder(Game game, StageData info) {
     	this.game = game;
     	this.data = info;
         camera.setToOrtho(false, Gdx.graphics.getWidth() / PPM, Gdx.graphics.getHeight() / PPM);
-        
-        world = new World(GRAVITY, true);
-        world.setContactFilter(new PlayerCollisionFilter());
-        this.playmap = new StageView(this.world,this.camera, this.playersView,this.trapview, this.platformsView, info.getImgMap(), game);
-
-        addBounds(-250, 250, -250, 250);
-        new CollisionHandler(this.playmap);
+        this.playmap = new StageView(this.camera, info.getImgMap(), game);
+        this.playContr = new StageController(playmap);        
+        addBounds( new Vector2(), 500, 400);
     }
     
     public void buildBasic() {
-    	Point platformpos = new Point((int)(camera.viewportWidth / 2),(int)(camera.viewportHeight / 2 - 10));
+    	Vector2 platformpos = new Vector2( camera.viewportWidth / 2,  camera.viewportHeight / 2 - 10 );
 
-        addPlatform(new Point(platformpos.x, platformpos.y - 30), 50, 10, new Texture("1200px-SSBU-Battlefield.png"), 60, 40, new Vector2());
-        addPlatform(new Point(platformpos.x + 80, platformpos.y - 20), 30, 50, new Texture("1200px-SSBU-Battlefield.png"), 30, 80, new Vector2(0,10));
-        addPlatform(new Point(platformpos.x - 80, platformpos.y - 20), 30, 50, new Texture("1200px-SSBU-Battlefield.png"), 30, 80, new Vector2(0,10));
-        addPlatform(new Point(platformpos.x, platformpos.y + 30), 10, 10, new Texture("1200px-SSBU-Battlefield.png"), 10, 10, new Vector2());
-        addTrap(new Point(platformpos.x, platformpos.y+50), 5, 5);
+        addPlatform(new Vector2(platformpos.x, platformpos.y - 30), 50, 10,
+        		new Texture("1200px-SSBU-Battlefield.png"), 60, 40, new Vector2());
+        addPlatform(new Vector2(platformpos.x + 80, platformpos.y - 20), 30, 50,
+        		new Texture("1200px-SSBU-Battlefield.png"), 30, 80, new Vector2(0,10));
+        addPlatform(new Vector2(platformpos.x - 80, platformpos.y - 20), 30, 50,
+        		new Texture("1200px-SSBU-Battlefield.png"), 30, 80, new Vector2(0,10));
+        addPlatform(new Vector2(platformpos.x, platformpos.y + 30), 10, 10,
+        		new Texture("1200px-SSBU-Battlefield.png"), 10, 10, new Vector2());
+        addTrap(new Vector2(platformpos.x, platformpos.y+50), 5, 5);
 
-        Point player1pos = new Point(platformpos.x - 80, platformpos.y + 20);
+        Vector2 player1pos = new Vector2(platformpos.x - 80, platformpos.y + 20);
         addPlayer(player1pos, "Player" + data.getIndexPlayer1(),data.getPlayer1(), Direction.LEFT, new KeyMapper("keyPlayer1"));
-        Point player2pos = new Point(platformpos.x + 80,platformpos.y + 20);
+        Vector2 player2pos = new Vector2(platformpos.x + 80,platformpos.y + 20);
         addPlayer(player2pos, "Player" + data.getIndexPlayer2(),data.getPlayer2(), Direction.LEFT, new KeyMapper("keyPlayer2"));
   
         
         build();
     }
     
-    private void addPlatform(Point position, float width, int height, Texture t, int imgWidth, int imgHeight, Vector2 drawOffset) {
-		Platform p = new Platform(position, width, height, BodyType.StaticBody, this.world);
-		this.platformsView.add(p, t, drawOffset, imgWidth, imgHeight);
+    private void addPlatform(Vector2 position, float width, int height, Texture t, int imgWidth, int imgHeight, Vector2 drawOffset) {
+		BaseEntity p = new BaseEntity(position, width, height, BodyType.StaticBody, playContr.getWorld());
+		playmap.getPlatformsView().add(p, t, drawOffset, imgWidth, imgHeight);
 	}
 
-	public void addPlayer(Point position, String folder, String name, Direction direction, KeyMapper keyMap) {
-    	Fighter p = new Fighter(position,10,15, this.world, direction, folder, name);
-    	new InputController(p, this.playersView, keyMap);
+	public void addPlayer(Vector2 position, String folder, String name, Direction direction, KeyMapper keyMap) {
+    	BaseFighter p = new BaseFighter(position,10,15, playContr.getWorld(), direction, folder, name);
+    	playContr.addFighter(p, keyMap);
     }
     
-    public void addTrap(Point position, float width, float height) {
-    	Trap t = new Trap(position, width, height, BodyType.StaticBody, this.world);
-    	new TrapController(t, this.trapview);
+    public void addTrap(Vector2 position, float width, float height) {
+    	BaseTrap t = new BaseTrap(position, width, height, BodyType.StaticBody, playContr.getWorld());
+    	new TrapController(t, playmap.getTrapsView());
     }
     
-    public void addBounds(int x1, int x2, int y1, int y2) {
-    	this.playmap.setStageBounds(new StageBounds(x1, y1, x2, y2));
+    public void addBounds(Vector2 p, int w, int h) {
+    	this.playContr.setStageBounds(new StageBounds(p, w, h));
     }
     
     public void build() {

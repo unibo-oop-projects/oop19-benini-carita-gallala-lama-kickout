@@ -11,8 +11,8 @@ import com.badlogic.gdx.scenes.scene2d.*;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.utils.viewport.*;
 
+import menu.model.StageData;
 import stage.controller.StageBuilder;
-import utility.StageData;
 
 public class MenuScreen implements Screen {
     private final Game mainScreen;

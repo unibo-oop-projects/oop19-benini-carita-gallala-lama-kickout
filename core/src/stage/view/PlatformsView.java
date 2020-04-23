@@ -4,7 +4,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 
-import stage.model.Platform;
+import stage.model.Entity;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -12,14 +12,14 @@ import java.util.Map.Entry;
 
 public class PlatformsView {
 
-	private Map<Platform, ViewData> platforms;
+	private Map<Entity, ViewData> platforms;
 	public PlatformsView() {
 		this.platforms = new HashMap<>();
 	}
 	
     public void drawPlatforms(SpriteBatch batch) {
-        for (Entry<Platform, ViewData> plat : this.platforms.entrySet()) {
-        	Platform p = plat.getKey();
+        for (Entry<Entity, ViewData> plat : this.platforms.entrySet()) {
+        	Entity p = plat.getKey();
         	Vector2 pos = p.getBody().getPosition();
         	ViewData v = plat.getValue();
         	int left = (int) (pos.x - v.width/2 + v.offset.x);
@@ -28,7 +28,7 @@ public class PlatformsView {
         }
     }
 
-	public void add(Platform p, Texture t, Vector2 offsetFromPlatform, float imgWidth, float imgHeight) {
+	public void add(Entity p, Texture t, Vector2 offsetFromPlatform, float imgWidth, float imgHeight) {
 		this.platforms.put( p, new ViewData(t, imgWidth, imgHeight, offsetFromPlatform));
 	}
 	

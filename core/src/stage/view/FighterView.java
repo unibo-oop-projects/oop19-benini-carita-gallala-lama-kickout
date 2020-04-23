@@ -5,9 +5,9 @@ import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g2d.*;
 import com.badlogic.gdx.math.*;
 
-import stage.model.Direction;
+import stage.model.Fighter.Direction;
 import stage.model.Fighter;
-import stage.view.StageView.StageBounds;
+import stage.model.StageBounds;
 
 import java.awt.Point;
 import java.util.LinkedList;
@@ -107,17 +107,15 @@ public class FighterView {
 		Point temp = new Point();
 		temp.x = (int) Math.abs(position.x - ((camera.viewportWidth*(1-camera.zoom))/2)-width);		
 		temp.y = (int) Math.abs(position.y - ((camera.viewportHeight*(1-camera.zoom))/2)-height);
-		
 		return temp;
 	}
 	
 	public Optional<Fighter> isAnyoneOut(StageBounds bounds) {
 	    for (Pair<Fighter, AnimationManager> fighter : players) {
-            if(fighter.getX().isOut(bounds)) {
+            if(bounds.isOut(fighter.getX().getPosition())) {
                 return Optional.ofNullable(fighter.getX());
             }
         }
 	    return Optional.empty();
 	}
-
 }

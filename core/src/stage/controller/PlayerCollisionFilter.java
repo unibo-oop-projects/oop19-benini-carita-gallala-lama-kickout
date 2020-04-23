@@ -5,7 +5,6 @@ import com.badlogic.gdx.physics.box2d.ContactFilter;
 import com.badlogic.gdx.physics.box2d.Fixture;
 
 import stage.model.Fighter;
-import stage.model.Status;
 
 
 /**[TOCHECK]</br>

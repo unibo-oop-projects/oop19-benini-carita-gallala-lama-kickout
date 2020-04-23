@@ -1,19 +1,13 @@
 package  stage.controller;
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.*;
 
-import stage.model.Attack;
 import stage.model.Fighter;
 import stage.model.Trap;
+import stage.model.Attack;
 import stage.view.StageView;
 
 
 public class CollisionHandler implements ContactListener{
-
-	
-	public CollisionHandler(StageView view) {
-		view.setContactListener(this);
-	}
 
     @Override
     public void beginContact(Contact contact) {
@@ -23,16 +17,14 @@ public class CollisionHandler implements ContactListener{
         if (o1 instanceof Trap && o2 instanceof Fighter || o2 instanceof Trap && o1 instanceof Fighter) {
             if (o1 instanceof Trap) {
                 Trap temp = (Trap) o1;
-                temp.trap1(((Fighter) o2).getBody());
+                temp.trigger((Fighter) o2);
             } else {
                 Trap temp = (Trap) o2;
-                temp.trap1(((Fighter) o1).getBody());
+                temp.trigger((Fighter) o1);
             }
         }
         
         if ((o1 instanceof Fighter && o2 instanceof Attack)  || (o1 instanceof Attack && o2 instanceof Fighter)) {
-        	Vector2 fpos;
-        	Vector2 apos;
         	Fighter f;
         	Attack a;
             if (o1 instanceof Attack) {
@@ -42,10 +34,7 @@ public class CollisionHandler implements ContactListener{
             	a = (Attack) o2;
             	f = (Fighter) o1;
             }
-        	fpos = f.getBody().getPosition();
-        	apos = a.getBody().getPosition();
-        	Vector2 direction = new Vector2((fpos.x - apos.x),(fpos.y - apos.y)).nor();
-        	a.trigger(f, direction);
+        	a.trigger(f);
         }
     }
 

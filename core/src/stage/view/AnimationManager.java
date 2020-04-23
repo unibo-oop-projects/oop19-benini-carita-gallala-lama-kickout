@@ -2,8 +2,7 @@ package stage.view;
 
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-
-import stage.model.Status;
+import stage.model.Fighter.Status;
 import utility.AnimationGenerator;
 
 import java.util.HashMap;

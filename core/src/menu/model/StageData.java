@@ -1,4 +1,4 @@
-package utility;
+package menu.model;
 
 import com.badlogic.gdx.graphics.g2d.Sprite;
 
