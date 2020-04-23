@@ -1,4 +1,4 @@
-package stage.controller;
+package stage;
 
 import com.badlogic.gdx.*;
 import com.badlogic.gdx.graphics.*;
@@ -7,6 +7,8 @@ import com.badlogic.gdx.physics.box2d.BodyDef.*;
 
 import menu.model.StageData;
 import stage.model.Fighter.Direction;
+import stage.controller.StageController;
+import stage.controller.TrapController;
 import stage.model.BaseEntity;
 import stage.model.BaseFighter;
 import stage.model.BaseTrap;

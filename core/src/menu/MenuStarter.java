@@ -1,7 +1,8 @@
-package menu.controller;
+package menu;
 
 import com.badlogic.gdx.Game;
 
+import menu.controller.ImageSelector;
 import menu.model.Assets;
 import menu.view.MapGUI;
 import menu.view.MenuScreen;
