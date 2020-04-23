@@ -1,62 +1,52 @@
-/*package controller;
-
+package  controller;
 import com.badlogic.gdx.physics.box2d.*;
-import com.badlogic.gdx.physics.box2d.BodyDef.*;
 
-import model.Attack;
 import model.Fighter;
-import model.Platform;
-import model.Status;
 import model.Trap;
-import view.StageView;
+import model.Attack;
 
-
+/**
+ * Inspects the various Contact objects representing collisions between Fixtures
+ * and changes the state of the associated Entities accordingly
+ * */
 public class CollisionHandler implements ContactListener{
 
-	
-	public CollisionHandler(StageView view) {
-		view.setContactListener(this);
-	}
+	/**{@inheritDoc}
+	 * */
+    @Override
+    public void beginContact(Contact contact) {
+    	Body b1 = contact.getFixtureA().getBody();
+    	Body b2 = contact.getFixtureB().getBody();
+    	Object o1 = b1.getUserData();
+    	Object o2 = b2.getUserData();
+    	
 
-	public void beginContact(Contact contact) {
-		//trappola numero uno, si attiva dopo 5 secondi e ferma il giocatore
-		//una volta toccata viene disattivata per 5 secondi poi ritorna attiva
-		
-        if (contact.getFixtureA().getBody().getUserData() instanceof Trap
-        || contact.getFixtureB().getBody().getUserData() instanceof Trap) {
-			
-			if (contact.getFixtureA().isSensor()) {
-				Trap temp = (Trap)contact.getFixtureA().getBody().getUserData();
-				temp.trap1(contact.getFixtureB().getBody());
-			}else {
-				Trap temp = (Trap)contact.getFixtureB().getBody().getUserData();
-				temp.trap1(contact.getFixtureA().getBody());
-			}
-		}
-		
-		System.out.println("inizio contatto");
-		this.playerOnTheGround(contact.getFixtureA().getBody(), contact.getFixtureB().getBody());
-		
-		if ((contact.getFixtureA().getBody().getUserData() instanceof Fighter && contact.getFixtureB().getBody().getUserData() instanceof Attack) ||
-				(contact.getFixtureA().getBody().getUserData() instanceof Attack && contact.getFixtureB().getBody().getUserData() instanceof Fighter)) {
-				if (contact.getFixtureA().getBody().getUserData() instanceof Attack) {
-					((Attack)contact.getFixtureA().getBody().getUserData()).trigger((Fighter) contact.getFixtureB().getBody().getUserData());
-				} else {
-					((Attack)contact.getFixtureB().getBody().getUserData()).trigger((Fighter) contact.getFixtureA().getBody().getUserData());
-				}
-			}
-		
-	}
+        if (o1 instanceof Trap && o2 instanceof Fighter || o2 instanceof Trap && o1 instanceof Fighter) {
+            if (o1 instanceof Trap) {
+                Trap temp = (Trap) o1;
+                temp.trap1(b2);
+            } else {
+                Trap temp = (Trap) o2;
+                temp.trap1(b1);
+            }
+        }
+        
+        if ((o1 instanceof Fighter && o2 instanceof Attack)  || (o1 instanceof Attack && o2 instanceof Fighter)) {
+        	Fighter f;
+        	Attack a;
+            if (o1 instanceof Attack) {
+            	a = (Attack) o1;
+            	f = (Fighter) o2;
+            } else {
+            	a = (Attack) o2;
+            	f = (Fighter) o1;
+            }
+        	a.trigger(f);
+        }
+    }
 
 	@Override
 	public void endContact(Contact contact) {
-		
-		if(isPlayersCollision(contact.getFixtureA().getBody(), contact.getFixtureB().getBody())) {
-			System.out.println("cshvbjhbfd");
-			this.checkPlayer((Fighter)contact.getFixtureA().getBody().getUserData());
-			this.checkPlayer((Fighter)contact.getFixtureB().getBody().getUserData());	
-		}
-		System.out.println("fine contatto");
 		
 	}
 
@@ -68,55 +58,6 @@ public class CollisionHandler implements ContactListener{
 	@Override
 	public void postSolve(Contact contact, ContactImpulse impulse) {
 		
-		
-		
 	}
-	private boolean isPlayersCollision(Body pl1, Body pl2) {
-		if(pl1.getUserData() instanceof Fighter && pl2.getUserData() instanceof Fighter) {
-			return true;
-		}
-		return false;
-	}
-	
-	private boolean isStaticCollision(Body pl1, Body pl2) {
-		if((pl1.getUserData() instanceof Platform || pl2.getUserData() instanceof Platform) &&
-		   (pl1.getUserData() instanceof Fighter || pl2.getUserData() instanceof Fighter)) {
-			return true;
-		}	
-		return false;
-	}
-	
-	private void playerOnTheGround(Body pl1, Body pl2) {
-		Fighter player ;
-		if(isStaticCollision(pl1, pl2)) {
-			System.out.println("sono qui");
-			if(pl1.getType().equals(BodyType.StaticBody) ) {
-				player = (Fighter) pl2.getUserData();
-			}else {
-				player = (Fighter) pl1.getUserData();
-			}
-			if(player.getCurrentStatus().equals(Status.JUMP)) {
-				player.setCurrentStatus(Status.IDLE);
-			}
-			this.checkPlayer(player);
-		}
-		
-	}
-	
-	private void checkPlayer(Fighter body) {
-		
-		if(!body.getBody().getLinearVelocity().isZero() && body.getCurrentStatus().equals(Status.IDLE)) {
-			System.out.println("nsccsdcsdcsdcscsdcsdcscsdcsdc");
-			body.getBody().setLinearVelocity(0,0);
-		}
-		
-		if(body.getCurrentStatus().equals(Status.WALK) && body.getCurrentDirection()){
-			body.getBody().setLinearVelocity(45,body.getBody().getLinearVelocity().y);
-		}
-		
-		if(body.getCurrentStatus().equals(Status.WALK) && !body.getCurrentDirection()) {
-			body.getBody().setLinearVelocity(-45,body.getBody().getLinearVelocity().y);
-		}
-	}
+
 }
-*/

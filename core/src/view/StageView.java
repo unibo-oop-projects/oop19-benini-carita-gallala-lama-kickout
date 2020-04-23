@@ -112,14 +112,6 @@ public class StageView implements Screen {
     }
 
     /**
-     * Starts the ContactListener
-     * @param listener
-     * 			The listener to be set
-     */
-    public void setContactListener(final ContactListener listener) {
-    	this.world.setContactListener(listener);
-    }
-    /**
      * Sets the platform
      * @param platform
      * 		The platform to be set

@@ -90,7 +90,8 @@ public class StageStarter {
                               world, Direction.LEFT, "Player" + info.getIndexPlayer2(), info.getPlayer2());
         this.player2Controller = new InputController(player2, this.playersView, new KeyMapper("keyPlayer2"));
 
-        //contact = new CollisionHandler(this.playmap);
+        this.world.setContactListener(new CollisionHandler());
+        this.world.setContactFilter(new PlayerCollisionFilter());
 
         game.setScreen(this.playMap);
     }
