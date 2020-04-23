@@ -8,7 +8,6 @@ import com.badlogic.gdx.physics.box2d.*;
 import menu.view.EndingScreen;
 import stage.controller.StageController;
 import stage.model.Fighter;
-import stage.model.StageBounds;
 
 public class StageView implements Screen {
 
@@ -16,7 +15,7 @@ public class StageView implements Screen {
  
 	private SpriteBatch batch;
 	//ho fatto diviso 5 serve per le proporzioni
-	private static final int PPM = 5;
+	public static final int PPM = 5;
 	//deve essere cambiato assolutamente, forse metto una matrice oppure la metto nel model 
 	
 	private Sprite background;
@@ -28,8 +27,9 @@ public class StageView implements Screen {
 
 	private StageController controller;
 
-	public StageView(OrthographicCamera camera, Sprite background,Game game) {
-		this.camera = camera;
+	public StageView(Sprite background,Game game) {
+		this.camera = new OrthographicCamera();
+		camera.setToOrtho(false, Gdx.graphics.getWidth() / PPM, Gdx.graphics.getHeight() / PPM);
 		this.playersView = new FighterView();
 		this.trapsView = new TrapView();
 		this.platformsView = new PlatformsView();
@@ -52,9 +52,9 @@ public class StageView implements Screen {
     	Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
     	this.batch.begin();
     	this.drawBackground();
-    	this.platformsView.drawPlatforms(batch);
-    	this.trapsView.drawTrap(batch);
-    	this.playersView.drawPlayers(batch);
+    	this.platformsView.draw(batch);
+    	this.trapsView.draw(batch);
+    	this.playersView.draw(batch);
 		this.batch.end();
 		controller.debug(camera.combined);
 	}
@@ -76,6 +76,14 @@ public class StageView implements Screen {
 	}
     @Override
     public void dispose() {
+    }
+
+    public float getWidth() {
+    	return this.camera.viewportWidth;
+    }
+    
+    public float getHeight() {
+    	return this.camera.viewportHeight;
     }
     
     public void setController(StageController controller) {

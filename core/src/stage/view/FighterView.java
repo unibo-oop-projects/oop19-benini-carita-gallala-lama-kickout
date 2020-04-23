@@ -33,7 +33,7 @@ public class FighterView {
         Gdx.input.setInputProcessor(multiplexer);
     }
 
-    public void drawPlayers(SpriteBatch batch) {
+    public void draw(SpriteBatch batch) {
         
         for (Pair<Fighter, AnimationManager> player : this.players) {
             this.elapsedTime += Gdx.graphics.getDeltaTime() / 1.5f;

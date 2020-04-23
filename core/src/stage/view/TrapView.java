@@ -26,7 +26,7 @@ public class TrapView {
 		point = this.model.getPosition();
 	}
 	
-	public void drawTrap(SpriteBatch batch) {
+	public void draw(SpriteBatch batch) {
 		if(this.model.isSet()) {
 			Vector2 bl = new Vector2(point);
 			bl.sub(this.model.getWidth()/2, this.model.getHeight()/2);

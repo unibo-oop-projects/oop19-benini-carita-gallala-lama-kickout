@@ -17,7 +17,7 @@ public class PlatformsView {
 		this.platforms = new HashMap<>();
 	}
 	
-    public void drawPlatforms(SpriteBatch batch) {
+    public void draw(SpriteBatch batch) {
         for (Entry<Entity, ViewData> plat : this.platforms.entrySet()) {
         	Entity p = plat.getKey();
         	Vector2 pos = p.getBody().getPosition();
