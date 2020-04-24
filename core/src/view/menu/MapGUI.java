@@ -39,7 +39,7 @@ public class MapGUI implements GenericGUI {
         this.mapName = new Label("MAPPA", skin, "title");
         this.mapName.setSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
-        this.arrowImageSx = new ImageButton(new TextureRegionDrawable(new Texture("Untitled-3.png")));
+        this.arrowImageSx = new ImageButton(new TextureRegionDrawable(new Texture("Untitled-1.png")));
         this.arrowImageDx = new ImageButton(new TextureRegionDrawable(new Texture("Untitled-2.png")));
     }
 

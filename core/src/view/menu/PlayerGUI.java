@@ -49,7 +49,7 @@ public class PlayerGUI implements GenericGUI {
         this.character = new Label("Scegli personaggio", skin);
         this.playerText = new TextField("", skin);
 
-        this.arrowImageSx = new ImageButton(new TextureRegionDrawable(new Texture("Untitled-3.png")));
+        this.arrowImageSx = new ImageButton(new TextureRegionDrawable(new Texture("Untitled-1.png")));
         this.arrowImageDx = new ImageButton(new TextureRegionDrawable(new Texture("Untitled-2.png")));
     }
 
