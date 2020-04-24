@@ -4,6 +4,8 @@ import java.io.BufferedReader;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
+
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 /**
  *  Loads from an asset file the specified controls for the players
@@ -29,11 +31,8 @@ public class KeyMapper {
      */
     private void keyGetter(final String path) {
         BufferedReader reader = null;
-        try {
-            reader = new BufferedReader(new FileReader("../core/assets/keyfile/" + path + ".txt"));
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-        }
+        
+        reader = new BufferedReader(Gdx.files.internal("keyfile/" + path + ".txt").reader());
         try {
             this.left = Keys.valueOf(reader.readLine());
             this.jump = Keys.valueOf(reader.readLine());

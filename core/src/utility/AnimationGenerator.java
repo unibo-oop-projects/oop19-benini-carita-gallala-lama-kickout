@@ -1,5 +1,6 @@
 package utility;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -21,11 +22,19 @@ public class AnimationGenerator {
      */
     public AnimationGenerator(final String animationFolder) {
         this.animationFolder = animationFolder;
-        this.folderLength = new File("../core/assets/" + this.animationFolder).list().length;
+    	this.folderLength = computeFolderLength();
         this.loadingBarFrames = new TextureRegion[this.folderLength];
         this.loadFramesOfLoadingbars();
         this.loadingBar = new Animation<>(ELAPSED_TIME, loadingBarFrames);
     }
+
+	private int computeFolderLength() {
+		int counter = 0;
+        while(Gdx.files.internal(this.animationFolder + "/"+ counter +".png").exists()) {
+        	counter++;
+        }
+        return counter;
+	}
 
     private void loadFramesOfLoadingbars() {
         for (int i = 0; i < this.folderLength; i++) {
