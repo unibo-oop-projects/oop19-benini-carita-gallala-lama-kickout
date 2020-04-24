@@ -131,8 +131,8 @@ public class FighterView {
             maxW.add(this.getPositionCamera(player.getX().getBody().getPosition(), effetivewidth, effetiveheight, camera).x);
             maxH.add(this.getPositionCamera(player.getX().getBody().getPosition(), effetivewidth, effetiveheight, camera).y);
 		}
-		temp.setLocation(maxW.stream().max(Integer::compare).get().intValue(),
-		                 maxH.stream().max(Integer::compare).get().intValue());
+		//temp.setLocation(maxW.stream().max(Integer::compare).get().intValue(),
+		//                 maxH.stream().max(Integer::compare).get().intValue());
 		return temp;
 	}
 

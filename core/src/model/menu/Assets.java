@@ -3,7 +3,6 @@ package model.menu;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
-import java.io.File;
 import java.util.LinkedList;
 /**
  *  Used to create a LinkedList of the images used by the fighters and the map GUI
