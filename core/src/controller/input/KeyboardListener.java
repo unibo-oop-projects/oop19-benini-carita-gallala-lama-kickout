@@ -42,7 +42,7 @@ public class KeyboardListener implements InputProcessor {
     @Override
     public boolean keyDown(int keycode) {
 
-        if (this.body.getCurrentStatus() != Status.HIT) {
+        if (!this.body.getCurrentStatus().equals(Status.HIT)) {
 
             if (keycode == this.keyMap.getJump()) {
                 this.movesetManager.jump();
@@ -65,12 +65,12 @@ public class KeyboardListener implements InputProcessor {
     @Override
     public boolean keyUp(int keycode) {
         if (!this.body.getCurrentStatus().equals(Status.HIT)) {
-            if (this.movesetManager.exit(keycode) || keycode == this.keyMap.getJump() || !flagAttack) {
-                if (!this.movesetManager.getBuffer().isEmpty()) {
+            if (this.movesetManager.exit(keycode) || keycode == this.keyMap.getJump() || !this.flagAttack) {
+            	if (!this.movesetManager.getBuffer().isEmpty()) {
                     this.movesetManager.doMovement();
                 } else {
-                    body.getBody().setLinearVelocity(ZERO_MOVEMENT, body.getBody().getLinearVelocity().y);
-                    body.setCurrentStatus(Status.IDLE);
+                    this.body.getBody().setLinearVelocity(ZERO_MOVEMENT, this.body.getBody().getLinearVelocity().y);
+                    this.body.setCurrentStatus(Status.IDLE);
                 }
             }
         }
