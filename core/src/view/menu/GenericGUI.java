@@ -21,11 +21,11 @@ public interface GenericGUI {
     /**
      * @return whether the right arrow key has been pressed
      */
-    public ImageButton getArrowimagedx();
+    public ImageButton getArrowImageDx();
     /**
      * @return whether the left arrow key has been pressed
      */
-    public ImageButton getArrowimagesx();
+    public ImageButton getArrowImageSx();
     /**
      * Sets a listener
      * @param listener
@@ -39,7 +39,7 @@ public interface GenericGUI {
     public void setSelected(final Sprite selected);
     /**
      * Sets the current index
-     * @param indexselected
+     * @param indexSelected
      */
-    public void setIndexselected(final int indexselected);
+    public void setIndexSelected(final int indexSelected);
 }

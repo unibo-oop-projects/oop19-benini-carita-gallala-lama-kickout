@@ -86,7 +86,7 @@ public class PlayerGUI implements GenericGUI {
      * {@inheritDoc}
      */
     @Override
-    public ImageButton getArrowimagedx() {
+    public ImageButton getArrowImageDx() {
         return this.arrowImageDx;
     }
 
@@ -94,7 +94,7 @@ public class PlayerGUI implements GenericGUI {
      * {@inheritDoc}
      */
     @Override
-    public ImageButton getArrowimagesx() {
+    public ImageButton getArrowImageSx() {
         return this.arrowImageSx;
     }
 
@@ -137,7 +137,7 @@ public class PlayerGUI implements GenericGUI {
      * {@inheritDoc}
      */
     @Override
-    public void setIndexselected(final int indexselected) {
-        this.indexSelected = indexselected;
+    public void setIndexSelected(final int indexSelected) {
+        this.indexSelected = indexSelected;
     }
 }

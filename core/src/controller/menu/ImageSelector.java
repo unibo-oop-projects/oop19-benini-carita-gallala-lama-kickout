@@ -35,10 +35,10 @@ public class ImageSelector {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 //return true if pressed was arrowdx else is arrowsx
-                indexS = getNextIndexS(event.getListenerActor().equals(GUI.getArrowimagedx()));
+                indexS = getNextIndexS(event.getListenerActor().equals(GUI.getArrowImageDx()));
                 selected = assets.getSprite(indexS);
                 GUI.setSelected(selected);
-                GUI.setIndexselected(indexS);
+                GUI.setIndexSelected(indexS);
                 GUI.getTable().clear();
                 GUI.getTable().add(new Image(selected.getTexture()));
             }

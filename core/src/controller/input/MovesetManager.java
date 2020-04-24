@@ -180,6 +180,7 @@ public class MovesetManager {
      * @return the buffer
      */
     public LinkedList<Integer> getBuffer() {
+    	this.served = -1;
         return this.buffer;
     }
 }

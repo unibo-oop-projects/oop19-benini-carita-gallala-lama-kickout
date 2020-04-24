@@ -76,6 +76,7 @@ public class KeyboardListener implements InputProcessor {
         }
         if (this.body.getCurrentStatus().equals(Status.HIT)) {
         	this.movesetManager.getBuffer().clear();
+        	
         }
         return false;
     }

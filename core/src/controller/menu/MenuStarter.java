@@ -42,7 +42,6 @@ public class MenuStarter {
         this.map = new MapGUI();
         this.managermap = new ImageSelector(this.map, this.mapassets);
 
-        this.mainScreen.setScreen(new MenuScreen(this.mainScreen, this.player1,
-                                                 this.player2, this.map));
+        this.mainScreen.setScreen(new MenuScreen(this.mainScreen, this.player1, this.player2, this.map));
     }
 }

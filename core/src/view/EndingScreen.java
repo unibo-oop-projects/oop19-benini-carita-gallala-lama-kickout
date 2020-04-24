@@ -17,23 +17,23 @@ import view.loading.LoadingScreen;
  */
 public class EndingScreen implements Screen {
 
-    private final Game maingame;
+    private final Game mainGame;
     private Skin skin;
-    private TextButton menubutton;
-    private TextButton exitbutton;
+    private TextButton menuButton;
+    private TextButton exitButton;
     private Stage stage;
     private Table table;
     private final String loser;
     private Label title;
 	/**
 	 * Gets the Game and the String of the player that lost and displays the ending screen
-	 * @param maingame
+	 * @param mainGame
 	 * 			The game for which the screen will be changed
 	 * @param loser
 	 * 			The name of the player that lost
 	 */
-    public EndingScreen(final Game maingame, final String loser) {
-        this.maingame = maingame;
+    public EndingScreen(final Game mainGame, final String loser) {
+        this.mainGame = mainGame;
         this.loser = loser;
     }
 
@@ -43,8 +43,8 @@ public class EndingScreen implements Screen {
     @Override
     public void show() {
         this.skin = new Skin(Gdx.files.internal("Skin/comic-ui.json"));
-        this.menubutton = new TextButton("MENU", skin);
-        this.exitbutton = new TextButton("EXIT", skin);
+        this.menuButton = new TextButton("MENU", skin);
+        this.exitButton = new TextButton("EXIT", skin);
         this.title = new Label("THE LOSER IS " + this.loser, this.skin, "title");
         this.stage = new Stage(new ScreenViewport());
         this.table = new Table();
@@ -52,9 +52,9 @@ public class EndingScreen implements Screen {
 
         this.table.add(this.title);
         this.table.row();
-        this.table.add(this.menubutton);
+        this.table.add(this.menuButton);
         this.table.row();
-        this.table.add(this.exitbutton);
+        this.table.add(this.exitButton);
 
         this.stage.addActor(this.table);
         Gdx.input.setInputProcessor(this.stage);
@@ -97,13 +97,13 @@ public class EndingScreen implements Screen {
     }
 
     private void playAgain() {
-        if (this.menubutton.isPressed()) {
-            this.maingame.setScreen(new LoadingScreen(this.maingame));
+        if (this.menuButton.isPressed()) {
+            this.mainGame.setScreen(new LoadingScreen(this.mainGame));
         }
     }
 
     private void exit() {
-        if (this.exitbutton.isPressed()) {
+        if (this.exitButton.isPressed()) {
             Gdx.app.exit();
         }
     }

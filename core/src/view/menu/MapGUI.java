@@ -80,7 +80,7 @@ public class MapGUI implements GenericGUI {
      * {@inheritDoc}
      */
     @Override
-    public ImageButton getArrowimagesx() {
+    public ImageButton getArrowImageSx() {
         return this.arrowImageSx;
     }
 
@@ -88,7 +88,7 @@ public class MapGUI implements GenericGUI {
      * {@inheritDoc}
      */
     @Override
-    public ImageButton getArrowimagedx() {
+    public ImageButton getArrowImageDx() {
         return this.arrowImageDx;
     }
 
@@ -112,6 +112,6 @@ public class MapGUI implements GenericGUI {
      * {@inheritDoc}
      */
     @Override
-    public void setIndexselected(final int indexselected) {
+    public void setIndexSelected(final int indexSelected) {
     }
 }
